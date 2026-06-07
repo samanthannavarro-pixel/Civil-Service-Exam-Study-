@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#866ed1" />
+<title>Nassau Civil Service · Study in 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#33305a; --ink-soft:#726e96; --paper:#eaf2fb; --paper-2:#e8e1f6;
+    --card:#ffffff; --line:#ddd4ef;
+    --go:#866ed1; --go-soft:#ece6f9; --go-ink:#574396;
+    --amber:#4f9fda; --amber-soft:#dceefb;
+    --bad:#d05a72; --bad-soft:#fbe3e9;
+    --shadow:0 6px 22px rgba(60,45,20,.10), 0 2px 6px rgba(60,45,20,.06);
+    --r:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0}
+  body{
+    font-family:'Public Sans',system-ui,sans-serif;color:var(--ink);
+    background:
+      radial-gradient(1200px 500px at 80% -10%, #e7eefb 0%, transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, #efe8fb 0%, transparent 55%),
+      var(--paper);
+    min-height:100dvh;line-height:1.5;
+    padding:0 0 calc(env(safe-area-inset-bottom) + 18px);
+  }
+  .wrap{max-width:560px;margin:0 auto;padding:0 16px}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.12;margin:0}
+  .muted{color:var(--ink-soft)}
+  /* top bar */
+  header{position:sticky;top:0;z-index:20;
+    background:linear-gradient(var(--paper),rgba(234,242,251,.86));
+    backdrop-filter:blur(8px);padding:calc(env(safe-area-inset-top) + 12px) 0 10px;
+    border-bottom:1px solid var(--line)}
+  .toprow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .brand{display:flex;align-items:center;gap:9px;font-family:'Fraunces',serif;font-weight:700;font-size:18px}
+  .seal{width:30px;height:30px;border-radius:50%;background:var(--go);color:#fff;display:grid;place-items:center;font-size:14px;flex:none;box-shadow:var(--shadow)}
+  .who{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);
+    border-radius:999px;padding:5px 10px 5px 6px;font-weight:600;font-size:13px;cursor:pointer}
+  .who .av{width:22px;height:22px;border-radius:50%;background:var(--amber-soft);color:var(--amber);
+    display:grid;place-items:center;font-size:11px;font-weight:700}
+  /* exam toggle */
+  .examtoggle{display:flex;gap:6px;margin-top:12px;background:var(--paper-2);padding:4px;border-radius:13px}
+  .examtoggle button{flex:1;border:0;background:transparent;font:inherit;font-weight:600;font-size:13px;
+    padding:9px 6px;border-radius:10px;color:var(--ink-soft);cursor:pointer;transition:.18s}
+  .examtoggle button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
+  /* cards */
+  section{margin-top:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+  .pad{padding:18px}
+  .hero h2{font-size:26px;letter-spacing:-.01em}
+  .hero p{margin:.35em 0 0;color:var(--ink-soft);font-size:14px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .tile{cursor:pointer;border-radius:var(--r);padding:16px;border:1px solid var(--line);
+    display:flex;flex-direction:column;gap:6px;min-height:118px;justify-content:space-between;
+    transition:transform .12s, box-shadow .12s;background:var(--card);box-shadow:var(--shadow)}
+  .tile:active{transform:scale(.98)}
+  .tile .ico{font-size:22px}
+  .tile .t{font-family:'Fraunces',serif;font-weight:600;font-size:17px}
+  .tile .s{font-size:12px;color:var(--ink-soft)}
+  .tile.go{background:linear-gradient(160deg,#9079db,#6f55c3);color:#fff;border-color:transparent}
+  .tile.go .s{color:#e6def8}
+  .tile.amber{background:linear-gradient(160deg,#5ba9e4,#3f8fce);color:#fff;border-color:transparent}
+  .tile.amber .s{color:#dcefff}
+  /* progress mini */
+  .summary{display:flex;gap:10px;margin-top:12px}
+  .stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;box-shadow:var(--shadow)}
+  .stat b{font-family:'Fraunces',serif;font-size:22px;display:block}
+  .stat span{font-size:11px;color:var(--ink-soft)}
+  /* buttons */
+  .btn{display:block;width:100%;border:0;border-radius:14px;font:inherit;font-weight:700;font-size:16px;
+    padding:15px;cursor:pointer;transition:.15s;text-align:center}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--go);color:#fff;box-shadow:var(--shadow)}
+  .btn.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+  .btn.amber{background:var(--amber);color:#fff}
+  .row{display:flex;gap:10px}
+  .chiprow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 13px;
+    font-weight:600;font-size:13px;cursor:pointer;transition:.15s}
+  .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  /* question */
+  .qmeta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-soft);margin-bottom:6px}
+  .pill{background:var(--paper-2);border-radius:999px;padding:4px 10px;font-weight:600}
+  .qtext{font-size:17px;font-weight:500;white-space:pre-wrap;line-height:1.5}
+  .qtext.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14.5px;background:var(--paper);
+    border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto}
+  .qtext-pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;
+    background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    padding:12px;overflow-x:auto;white-space:pre;line-height:1.6}
+  .opts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .opt{display:flex;gap:11px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);
+    background:var(--card);border-radius:14px;padding:13px 14px;font:inherit;font-size:15.5px;cursor:pointer;
+    transition:.12s;width:100%}
+  .opt:active{transform:scale(.99)}
+  .opt .k{width:24px;height:24px;border-radius:7px;background:var(--paper-2);color:var(--ink);
+    display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+  .opt.correct{border-color:var(--go);background:var(--go-soft)}
+  .opt.correct .k{background:var(--go);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .opt.wrong .k{background:var(--bad);color:#fff}
+  .opt.dim{opacity:.55}
+  .opt:disabled{cursor:default}
+  .explain{margin-top:14px;border-radius:14px;padding:13px 14px;font-size:14px;line-height:1.55;display:none}
+  .explain.show{display:block;animation:rise .25s ease}
+  .explain.ok{background:var(--go-soft);border:1px solid #cfc3ef}
+  .explain.no{background:var(--bad-soft);border:1px solid #f0cdd6}
+  .explain b{font-weight:700}
+  .calcnote{font-size:12px;color:var(--amber);background:var(--amber-soft);border:1px solid #bfdcf3;
+    border-radius:10px;padding:8px 11px;margin-top:12px;display:flex;gap:7px;align-items:flex-start}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  /* results */
+  .score{font-family:'Fraunces',serif;font-size:54px;text-align:center;line-height:1}
+  .bar{height:9px;border-radius:6px;background:var(--paper-2);overflow:hidden;margin-top:5px}
+  .bar>i{display:block;height:100%;background:var(--go);border-radius:6px}
+  .bar>i.low{background:var(--bad)} .bar>i.mid{background:var(--amber)}
+  .topicline{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-top:14px}
+  .topicline span{color:var(--ink-soft);font-weight:500}
+  /* sheet */
+  .sheet-bg{position:fixed;inset:0;background:rgba(34,30,20,.45);z-index:40;display:none;align-items:flex-end}
+  .sheet-bg.show{display:flex;animation:fade .2s}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .sheet{background:var(--paper);width:100%;max-width:560px;margin:0 auto;border-radius:22px 22px 0 0;
+    padding:18px 18px calc(env(safe-area-inset-bottom) + 22px);box-shadow:0 -10px 40px rgba(0,0,0,.2);animation:up .26s ease}
+  @keyframes up{from{transform:translateY(40px)}to{transform:none}}
+  .sheet h3{font-size:19px;margin-bottom:4px}
+  .nameopts{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+  .nameopt{display:flex;align-items:center;gap:11px;border:1px solid var(--line);background:var(--card);
+    border-radius:14px;padding:13px;font-weight:600;cursor:pointer}
+  .nameopt .av{width:30px;height:30px;border-radius:50%;background:var(--go-soft);color:var(--go-ink);
+    display:grid;place-items:center;font-weight:700}
+  input.txt{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit;font-size:16px;background:var(--card)}
+  .small{font-size:12px;color:var(--ink-soft)}
+  .center{text-align:center}
+  .hide{display:none}
+  a.link{color:var(--go-ink);font-weight:600}
+  .foot{margin:22px 0 8px;text-align:center;font-size:11px;color:var(--ink-soft)}
+  /* ── calculator ── */
+  .calc-fab{position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom)+16px);z-index:99;
+    width:56px;height:56px;border-radius:50%;border:3px solid rgba(255,255,255,.3);background:var(--go);color:#fff;
+    font-size:24px;cursor:pointer;box-shadow:0 4px 24px rgba(40,20,70,.5);
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+    display:flex;align-items:center;justify-content:center}
+  .calc-fab:active{transform:scale(.9)}
+  .calc-panel{display:none;position:fixed;left:0;right:0;bottom:0;z-index:99;max-width:560px;margin:0 auto;
+    background:var(--paper);border-radius:18px 18px 0 0;border:1px solid var(--line);border-bottom:0;
+    box-shadow:0 -12px 40px rgba(40,20,70,.35)}
+  .calc-panel.open{display:block}
+  .calc-ph{background:var(--ink);border-radius:18px 18px 0 0;padding:8px 14px 6px;text-align:right}
+  .calc-ph-row{display:flex;justify-content:space-between;align-items:center}
+  .calc-ph-lbl{font-size:10px;font-weight:700;color:rgba(255,255,255,.4);letter-spacing:.05em;text-transform:uppercase}
+  .calc-ph-close{background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:999px;
+    padding:4px 12px;font-size:13px;font-weight:700;cursor:pointer;touch-action:manipulation}
+  .calc-expr{font-size:11px;color:rgba(255,255,255,.5);min-height:14px;margin-top:2px}
+  .calc-val{font-family:'Fraunces',serif;font-size:28px;font-weight:600;color:#fff;line-height:1.1}
+  .calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+  .calc-grid button{border:0;background:var(--card);font-family:inherit;font-size:19px;font-weight:600;
+    padding:14px 0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .calc-grid button:active{background:var(--paper-2)}
+  .calc-grid .cop{background:var(--paper-2);color:var(--go-ink)}
+  .calc-grid .cfn{background:var(--bad-soft);color:var(--bad)}
+  .calc-grid .ceq{background:var(--go);color:#fff}
+  .calc-grid .ceq:active{background:var(--go-ink)}
+  .calc-grid .cwd{grid-column:span 2}
+  .qtext-pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;
+    background:var(--paper);border:1px solid var(--line);border-radius:12px;
+    padding:12px;overflow-x:auto;white-space:pre;line-height:1.6}
+  .opts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .opt{display:flex;gap:11px;align-items:flex-start;text-align:left;border:1.5px solid var(--line);
+    background:var(--card);border-radius:14px;padding:13px 14px;font:inherit;font-size:15.5px;cursor:pointer;
+    transition:.12s;width:100%}
+  .opt:active{transform:scale(.99)}
+  .opt .k{width:24px;height:24px;border-radius:7px;background:var(--paper-2);color:var(--ink);
+    display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+  .opt.correct{border-color:var(--go);background:var(--go-soft)}
+  .opt.correct .k{background:var(--go);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .opt.wrong .k{background:var(--bad);color:#fff}
+  .opt.dim{opacity:.55}
+  .opt:disabled{cursor:default}
+  .explain{margin-top:14px;border-radius:14px;padding:13px 14px;font-size:14px;line-height:1.55;display:none}
+  .explain.show{display:block;animation:rise .25s ease}
+  .explain.ok{background:var(--go-soft);border:1px solid #cfc3ef}
+  .explain.no{background:var(--bad-soft);border:1px solid #f0cdd6}
+  .explain b{font-weight:700}
+  .calcnote{font-size:12px;color:var(--amber);background:var(--amber-soft);border:1px solid #bfdcf3;
+    border-radius:10px;padding:8px 11px;margin-top:12px;display:flex;gap:7px;align-items:flex-start}
+  @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  /* results */
+  .score{font-family:'Fraunces',serif;font-size:54px;text-align:center;line-height:1}
+  .bar{height:9px;border-radius:6px;background:var(--paper-2);overflow:hidden;margin-top:5px}
+  .bar>i{display:block;height:100%;background:var(--go);border-radius:6px}
+  .bar>i.low{background:var(--bad)} .bar>i.mid{background:var(--amber)}
+  .topicline{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-top:14px}
+  .topicline span{color:var(--ink-soft);font-weight:500}
+  /* sheet */
+  .sheet-bg{position:fixed;inset:0;background:rgba(34,30,20,.45);z-index:40;display:none;align-items:flex-end}
+  .sheet-bg.show{display:flex;animation:fade .2s}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .sheet{background:var(--paper);width:100%;max-width:560px;margin:0 auto;border-radius:22px 22px 0 0;
+    padding:18px 18px calc(env(safe-area-inset-bottom) + 22px);box-shadow:0 -10px 40px rgba(0,0,0,.2);animation:up .26s ease}
+  @keyframes up{from{transform:translateY(40px)}to{transform:none}}
+  .sheet h3{font-size:19px;margin-bottom:4px}
+  .nameopts{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+  .nameopt{display:flex;align-items:center;gap:11px;border:1px solid var(--line);background:var(--card);
+    border-radius:14px;padding:13px;font-weight:600;cursor:pointer}
+  .nameopt .av{width:30px;height:30px;border-radius:50%;background:var(--go-soft);color:var(--go-ink);
+    display:grid;place-items:center;font-weight:700}
+  input.txt{width:100%;border:1px solid var(--line);border-radius:12px;padding:13px;font:inherit;font-size:16px;background:var(--card)}
+  .small{font-size:12px;color:var(--ink-soft)}
+  .center{text-align:center}
+  .hide{display:none}
+  a.link{color:var(--go-ink);font-weight:600}
+  .foot{margin:22px 0 8px;text-align:center;font-size:11px;color:var(--ink-soft)}
+  /* ── calculator drawer ── */
+  .calcdrawer{position:fixed;left:0;right:0;bottom:0;z-index:36;max-width:560px;margin:0 auto;
+    background:var(--card);border-radius:16px 16px 0 0;border:1px solid var(--line);border-bottom:0;
+    box-shadow:0 -8px 30px rgba(50,30,80,.20);
+    transform:translateY(110%);transition:transform .22s cubic-bezier(.4,0,.2,1);will-change:transform}
+  .calcdrawer.show{transform:none}
+  .cd-display{background:var(--ink);border-radius:16px 16px 0 0;padding:7px 14px 6px;text-align:right}
+  .cd-toprow{display:flex;justify-content:space-between;align-items:center;margin-bottom:0px}
+  .cd-label{font-size:10px;font-weight:700;letter-spacing:.06em;color:rgba(255,255,255,.45);text-transform:uppercase}
+  .cd-close{background:rgba(255,255,255,.12);border:0;border-radius:999px;color:#fff;font-size:12px;
+    font-weight:700;padding:3px 9px;cursor:pointer;line-height:1}
+  .cd-expr{font-size:11px;color:rgba(255,255,255,.5);min-height:14px;word-break:break-all}
+  .cd-val{font-family:'Fraunces',serif;font-size:26px;font-weight:600;line-height:1.1;color:#fff}
+  .cd-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+  .cd-btns button{border:0;background:var(--card);font-family:inherit;font-size:16px;font-weight:600;
+    padding:13px 0;cursor:pointer;transition:background .08s;-webkit-tap-highlight-color:transparent;
+    touch-action:manipulation;-webkit-user-select:none;user-select:none}
+  .calcdrawer{touch-action:manipulation}
+  .cd-btns button:active{background:var(--paper-2)}
+  .cd-btns .cb-op{background:var(--paper-2);color:var(--go-ink)}
+  .cd-btns .cb-fn{background:var(--bad-soft);color:var(--bad)}
+  .cd-btns .cb-eq{background:var(--go);color:#fff}
+  .cd-btns .cb-eq:active{background:var(--go-ink)}
+  .cd-btns .cb-wide{grid-column:span 2}
+  /* permanent calculator toggle button */
+  .calc-toggle{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom)+14px);z-index:40;
+    background:var(--go);color:#fff;border:0;border-radius:999px;padding:12px 20px;
+    font-size:20px;font-weight:700;cursor:pointer;
+    box-shadow:0 4px 18px rgba(50,30,80,.35);
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+    transition:background .15s,transform .1s}
+  .calc-toggle:active{transform:scale(.93)}
+  .calc-toggle.open{background:var(--ink)}
+
+  /* ===== Nassau exam realism upgrade ===== */
+  .modegrid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  .modecard{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:15px;box-shadow:var(--shadow);cursor:pointer;text-align:left}
+  .modecard b{font-family:'Fraunces',serif;font-size:18px;display:block;margin-bottom:3px}
+  .modecard span{font-size:13px;color:var(--ink-soft);display:block}
+  .modecard.boot{border-color:#cfb8ff;background:linear-gradient(180deg,#fff,#f4efff)}
+  .modecard.sim{border-color:#bfc7d4;background:linear-gradient(180deg,#fff,#f5f7fb)}
+  .readiness{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+  .readybox{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:11px;text-align:center}
+  .readybox b{display:block;font-family:'Fraunces',serif;font-size:24px}
+  .readybox span{font-size:11px;color:var(--ink-soft)}
+  .exam-booklet{background:#fff;color:#111;border:1px solid #222;border-radius:2px;box-shadow:none;padding:18px;font-family:Arial,Helvetica,sans-serif}
+  .exam-booklet h2,.exam-booklet h3{font-family:Arial,Helvetica,sans-serif;font-weight:700;letter-spacing:0}
+  .exam-booklet .qtext,.exam-booklet .qtext-pre{font-family:Arial,Helvetica,sans-serif;background:#fff;color:#111;border-color:#111;border-radius:0;box-shadow:none}
+  .exam-booklet .qmeta{color:#111;border-bottom:1px solid #111;padding-bottom:8px;margin-bottom:12px}
+  .exam-booklet .pill{background:#fff;border:1px solid #111;border-radius:0;color:#111}
+  .exam-booklet .opt{border:1px solid #222;border-radius:0;background:#fff;color:#111}
+  .exam-booklet .opt .k{border:1px solid #222;border-radius:0;background:#fff;color:#111}
+  .exam-booklet .opt.chosen{outline:3px solid #111;background:#f1f1f1}
+  .reviewgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+  .reviewbtn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:10px 0;font-weight:700;cursor:pointer}
+  .reviewbtn.done{background:var(--go-soft);border-color:var(--go)}
+  .reviewbtn.flag{background:var(--bad-soft);border-color:var(--bad)}
+  .calc-fab{font-size:15px;font-weight:800;width:auto;min-width:78px;border-radius:999px;padding:0 14px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="toprow">
+      <div class="brand"><span class="seal">★</span> Study in 5</div>
+      <button class="who" id="whoBtn"><span class="av" id="whoAv">?</span><span id="whoName">Pick name</span> ▾</button>
+    </div>
+    <div class="examtoggle">
+      <button id="examCT" class="on" onclick="setExam('ct')">📋 Clerk-Typist</button>
+      <button id="examAC" onclick="setExam('ac')">💰 Account Clerk</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="app"></main>
+
+<!-- name sheet -->
+<div class="sheet-bg" id="sheetBg">
+  <div class="sheet">
+    <h3>Who's studying?</h3>
+    <p class="small">Progress is saved separately for each person on this device.</p>
+    <div class="nameopts" id="nameOpts"></div>
+    <div style="margin-top:12px">
+      <input class="txt" id="customName" placeholder="Or type a name…" />
+      <button class="btn primary" style="margin-top:9px" onclick="saveCustom()">Use this name</button>
+    </div>
+  </div>
+</div>
+
+<div class="foot wrap">Built for the Nassau County exams · questions are original & auto-generated · <b>v2.2</b></div>
+
+<button class="calc-fab" id="calcFab" onclick="calcToggle()">🧮 Calc</button>
+<div class="calc-panel" id="calcPanel">
+  <div class="calc-ph">
+    <div class="calc-ph-row"><span class="calc-ph-lbl">Calculator</span><button class="calc-ph-close" onclick="calcToggle()">Close</button></div>
+    <div class="calc-expr" id="calcExpr">&nbsp;</div>
+    <div class="calc-val" id="calcVal">0</div>
+  </div>
+  <div class="calc-grid">
+    <button class="cfn" onclick="calcPress('C')">C</button>
+    <button class="cfn" onclick="calcPress('back')">⌫</button>
+    <button class="cop" onclick="calcPress('%')">%</button>
+    <button class="cop" onclick="calcPress('÷')">÷</button>
+    <button onclick="calcPress('7')">7</button>
+    <button onclick="calcPress('8')">8</button>
+    <button onclick="calcPress('9')">9</button>
+    <button class="cop" onclick="calcPress('×')">×</button>
+    <button onclick="calcPress('4')">4</button>
+    <button onclick="calcPress('5')">5</button>
+    <button onclick="calcPress('6')">6</button>
+    <button class="cop" onclick="calcPress('−')">−</button>
+    <button onclick="calcPress('1')">1</button>
+    <button onclick="calcPress('2')">2</button>
+    <button onclick="calcPress('3')">3</button>
+    <button class="cop" onclick="calcPress('+')">+</button>
+    <button class="cwd" onclick="calcPress('0')">0</button>
+    <button onclick="calcPress('.')">.</button>
+    <button class="ceq" onclick="calcPress('=')">=</button>
+  </div>
+</div>
+<script>
+/* ===================== STORAGE (safe) ===================== */
+const mem={};
+const store={
+  get(k){ try{return localStorage.getItem(k)}catch(e){return mem[k]??null} },
+  set(k,v){ try{localStorage.setItem(k,v)}catch(e){mem[k]=v} }
+};
+const todayStr=()=>new Date().toISOString().slice(0,10);
+
+/* ===================== EXAM CONFIG ===================== */
+const EXAMS={
+  ct:{name:"Clerk-Typist I / Typist-Clerk", topics:["Spelling","Alphabetizing","Record Keeping","Clerical Operations"], calc:false},
+  ac:{name:"Account Clerk", topics:["Clerical Operations","Arithmetic Computation","Arithmetic Reasoning"], calc:true}
+};
+let EXAM="ct";
+let PERSON=store.get("cs_person")||"";
+
+/* ===================== RNG HELPERS ===================== */
+const R={
+  int:(a,b)=>Math.floor(Math.random()*(b-a+1))+a,
+  pick:a=>a[Math.floor(Math.random()*a.length)],
+  shuf:a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+};
+const comma=n=>Number(n).toLocaleString("en-US");
+const money=n=>"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+function mc(correct,distract,fmt=x=>String(x)){
+  const seen=new Set([String(correct)]),picks=[];
+  for(const d of R.shuf(distract)){const k=String(d);if(!seen.has(k)&&d!=null&&!Number.isNaN(d)){seen.add(k);picks.push(d)}if(picks.length===3)break}
+  let b=1;while(picks.length<3){const c=(typeof correct==="number")?correct+b:correct+"_"+b;if(!seen.has(String(c))){seen.add(String(c));picks.push(c)}b++}
+  const all=R.shuf([correct,...picks]);
+  return{choices:all.map(fmt),answer:all.indexOf(correct)};
+}
+
+/* ===================== DATA POOLS ===================== */
+const SUR=["Andersen","Bartoli","Caldwell","Delgado","Eberhart","Finnegan","Goldstein","Hawthorne","Iverson","Jankowski","Kowalski","Lindqvist","Marchetti","Nakamura","Oliveira","Petrov","Quintero","Rasmussen","Schroeder","Thibault","Underwood","Vasquez","Whitfield","Yamamoto","Zielinski","Brennan","Donovan","Fitzgerald","Hutchinson","Salazar"];
+/* similar-name clusters for harder alphabetizing (like Docker/Dockman in official guide) */
+const CLUSTERS=[
+  ["Fitzgerald","Fitzpatrick","Fitzgibbon","Fitzsimons"],
+  ["Thompson","Thomson","Thompsen","Thornton"],
+  ["Williams","Williamson","Willis","Wilkins"],
+  ["Johnson","Johnston","Johnsen","Jonson"],
+  ["Morrison","Morris","Morrish","Morrissey"],
+  ["Richardson","Richards","Richmond","Richman"],
+  ["McCarthy","McCaffrey","McCann","McCarty"],
+  ["Simpson","Simmons","Simons","Simson"],
+  ["Harrison","Harris","Harrigan","Harrington"],
+  ["McDonald","McDonnell","McDonough","McDougall"],
+  ["Patterson","Patterson","Paterson","Pattison"],
+  ["Gardner","Garner","Garrett","Garnett"],
+];
+const FIR=["Aaron","Bianca","Cyrus","Dorothy","Elaine","Franklin","Gloria","Harold","Imani","Jerome","Katrina","Leonard","Miriam","Nathan","Olivia","Preston","Rosa","Spencer","Theresa","Victor"];
+
+/* spelling: [correct,[wrong x3]] — original items */
+const SPELL=[
+ ["accommodate",["accomodate","acommodate","accommadate"]],["calendar",["calender","calandar","calenndar"]],
+ ["receive",["recieve","receeve","reccive"]],["separate",["seperate","separete","sepparate"]],
+ ["definitely",["definately","definitly","defiantly"]],["occurrence",["occurence","occurrance","ocurrence"]],
+ ["recommend",["recomend","reccommend","recomennd"]],["necessary",["neccessary","necesary","necessery"]],
+ ["beginning",["begining","beggining","beginnning"]],["business",["buisness","bussiness","busness"]],
+ ["committee",["commitee","committe","comittee"]],["embarrass",["embarass","embarras","embarress"]],
+ ["existence",["existance","exsistence","existense"]],["February",["Febuary","Februery","Feburary"]],
+ ["foreign",["foriegn","forein","foreigne"]],["government",["goverment","governmnet","govenment"]],
+ ["guarantee",["garantee","guarentee","guarranty"]],["height",["hieght","heighth","heigth"]],
+ ["immediately",["immediatly","imediately","immeditely"]],["independent",["independant","indepedent","independnt"]],
+ ["judgment",["judgement","judgmant","jugdment"]],["maintenance",["maintainance","maintenence","maintnance"]],
+ ["mischievous",["mischievious","mischevous","mischievus"]],["noticeable",["noticable","noticeble","notisable"]],
+ ["occasion",["occassion","ocasion","occaision"]],["parallel",["parallell","paralel","parralel"]],
+ ["personnel",["personel","personell","personnell"]],["possession",["posession","possesion","possesssion"]],
+ ["privilege",["priviledge","privelege","privlege"]],["professional",["proffesional","professionnal","profesional"]],
+ ["questionnaire",["questionaire","questionnnaire","questionnair"]],["receipt",["reciept","receit","recipt"]],
+ ["reference",["referrence","refrence","referance"]],["relevant",["relevent","revelant","relavant"]],
+ ["restaurant",["resturant","restaraunt","restaurent"]],["schedule",["schedual","shedule","schedulle"]],
+ ["secretary",["secratary","secretery","secertary"]],["sincerely",["sincerly","sincerley","sinserely"]],
+ ["supersede",["supercede","superceed","supersead"]],["surprise",["suprise","surprize","surpise"]],
+ ["thorough",["thourough","thorogh","thurough"]],["tomorrow",["tommorow","tomorow","tommorrow"]],
+ ["transferred",["transfered","transferrd","tranferred"]],["until",["untill","untl","unitl"]],
+ ["Wednesday",["Wensday","Wednsday","Wedneday"]],["acknowledgment",["acknowlegment","acknowlegdment","aknowledgment"]],
+ ["appropriate",["apropriate","appropiate","appropriete"]],["correspondence",["correspondance","corespondence","correspondece"]],
+ ["efficient",["efficeint","efficent","effecient"]],["eligible",["elegible","eligable","eligibel"]],
+ ["envelope",["envelop","enevlope","envellope"]],["familiar",["familar","familliar","fimiliar"]],
+ ["miscellaneous",["miscelaneous","miscellanous","misscellaneous"]],["permanent",["permenent","permanant","permanennt"]],
+ ["preferred",["prefered","preffered","preferrd"]],["similar",["similiar","simmilar","similer"]],
+ ["twelfth",["twelth","twelvth","twelfh"]],["acquire",["aquire","acquiare","accquire"]],
+ ["category",["catagory","catagery","categary"]],["conscious",["concious","consious","conscius"]],
+ ["analyze",["analize","anaylze","analyse"]],["apparent",["aparent","apparrent","apparant"]],
+ ["argument",["arguement","arguemnt","argumant"]],["attendance",["attendence","attandance","attendnce"]],
+ ["available",["availible","avaliable","availabe"]],["benefited",["benefitted","benifited","benefeted"]],
+ ["bulletin",["buletin","bulliten","bulletinn"]],["cancellation",["cancelation","cancellaton","cancellashion"]],
+ ["column",["colum","collumn","columm"]],["competent",["competant","compitent","competentt"]],
+ ["concede",["conceed","consede","conceede"]],["congratulate",["congradulate","congratualte","congratulatte"]],
+ ["consensus",["concensus","consenus","consensous"]],["convenient",["convienient","convenant","conveniant"]],
+ ["criticism",["critisism","criticizm","critasism"]],["deductible",["deductable","dedutible","deductibel"]],
+ ["dependent",["dependant","depindent","dependentt"]],["description",["discription","descripton","describtion"]],
+ ["disappoint",["dissapoint","disapoint","disappont"]],["discipline",["disipline","discpline","disciplinee"]],
+ ["discrepancy",["discrepency","discrepancey","discrepensy"]],["equipment",["equiptment","equipement","equpment"]],
+ ["especially",["expecially","especialy","especcially"]],["exceed",["excede","exseed","exceeed"]],
+ ["exercise",["excercise","exercize","exersise"]],["fiscal",["fisical","fiscle","physical"]],
+ ["fluctuate",["flucuate","fluctate","fluctuatte"]],["forfeit",["forfiet","forfit","forefeit"]],
+ ["fulfill",["fullfil","fulfil","fullfill"]],["grievance",["greivance","grievence","grievanse"]],
+ ["hierarchy",["heirarchy","hierachy","hierarcy"]],["incidentally",["incidently","incidentaly","incidentially"]],
+ ["initiative",["intiative","initative","innitiative"]],["inquiry",["enquirey","inquirey","inquirry"]],
+ ["interrupt",["interupt","intterupt","interruptt"]],["itinerary",["itinary","itinarary","itinerery"]],
+ ["liaison",["liason","liasion","liaisonn"]],["lieutenant",["leutenant","lieutenent","lieutennant"]],
+ ["maintenance",["maintainance","maintenence","maintnance"]],["minuscule",["miniscule","minoscule","minuscle"]],
+ ["mortgage",["morgage","mortage","mortgagge"]],["occurred",["occured","ocurred","occurredd"]],
+ ["omission",["omision","ommission","omissionn"]],["pamphlet",["pamflet","pamphliet","panphlet"]],
+ ["perceive",["percieve","perceeve","persieve"]],["perseverance",["perseverence","perserverance","perseveranse"]],
+ ["personnel",["personel","personell","personnell"]],["practically",["practicaly","practicly","practtically"]],
+ ["precede",["preceed","presede","preceede"]],["procedure",["proceedure","procedrue","prosedure"]],
+ ["proceed",["procede","proseed","proceedd"]],["receipt",["reciept","receit","receeipt"]],
+ ["recur",["reoccur","recurr","reccur"]],["repetition",["repitition","repetetion","repititon"]],
+ ["responsible",["responsable","responsibel","responcible"]],["seize",["sieze","seeze","seise"]],
+ ["sufficient",["sufficeint","suficient","sufficent"]],["temporary",["temporery","temporarry","temparary"]],
+ ["vacuum",["vaccum","vacume","vacuumm"]],["vehicle",["vehical","vehicel","vehichle"]],
+ ["warrant",["warent","warrent","warrantt"]],["yield",["yeild","yelld","yiled"]]
+];
+
+/* ===================== GENERATORS (each returns {q,choices,answer,explain,mono?}) ===================== */
+function gSpelling(){
+  const allOK=Math.random()<0.28;
+  // deduplicate pool by correct word
+  const seen=new Set(); const pool=[];
+  for(const [c,w] of R.shuf(SPELL.slice())){if(!seen.has(c)){seen.add(c);pool.push([c,w]);}if(pool.length>=5)break;}
+  if(allOK){
+    return{topic:"Spelling",
+      q:"Which one, if any, of the following words is misspelled?",
+      choices:[pool[0][0],pool[1][0],pool[2][0],"None of the above is misspelled"],
+      answer:3,
+      explain:`All three words are spelled correctly. When all spellings look right, the answer is <b>D — None of the above is misspelled</b>. Always check every letter carefully before picking D.`};
+  }
+  const badIdx=R.int(0,2);
+  const [badCorrect,badWrongs]=pool[0];
+  const misspelled=R.pick(badWrongs);
+  const opts=[pool[1][0],pool[2][0],pool[3][0]];
+  opts[badIdx]=misspelled;
+  return{topic:"Spelling",
+    q:"Which one, if any, of the following words is misspelled?",
+    choices:[opts[0],opts[1],opts[2],"None of the above is misspelled"],
+    answer:badIdx,
+    explain:`<b>${misspelled}</b> is misspelled — the correct spelling is <b>${badCorrect}</b>. The other two words are spelled correctly. Always check all three options before answering.`};
+}
+
+/* ---------- ALPHABETIZING (position questions: 1st, 2nd, 3rd, 4th) ---------- */
+function fkey(s){return s.toLowerCase().replace(/[^a-z, ]/g,"")}
+function gFiling(topic){
+  let lastNames;
+  if(Math.random()<0.45){
+    // similar names (like official guide Docker/Dockman/Decker/Dinckman)
+    const cluster=R.pick(CLUSTERS).slice();
+    lastNames=R.shuf(cluster).slice(0,4);
+  } else {
+    const seen=new Set(); lastNames=[];
+    while(lastNames.length<4){const n=R.pick(SUR);if(!seen.has(n)){seen.add(n);lastNames.push(n);}}
+  }
+  const set=new Set(),ppl=[];
+  for(const last of lastNames){const p=last+", "+R.pick(FIR);if(!set.has(p)){set.add(p);ppl.push(p);}}
+  while(ppl.length<4){const p=R.pick(SUR)+", "+R.pick(FIR);if(!set.has(p)){set.add(p);ppl.push(p);}}
+  const sorted=ppl.slice().sort((a,b)=>fkey(a)<fkey(b)?-1:1);
+  const pos=R.pick(["1st","2nd","3rd","4th"]);
+  const posIdx={"1st":0,"2nd":1,"3rd":2,"4th":3}[pos];
+  const correct=sorted[posIdx];
+  return{topic,
+    q:`Which of the following names would be filed ${pos.toUpperCase()} in alphabetical order?\n\n  • ${ppl.join("\n  • ")}`,
+    choices:ppl.slice(),answer:ppl.indexOf(correct),
+    explain:`Alphabetical order: ${sorted.join(" → ")}. The <b>${pos}</b> name is <b>${correct}</b>. With similar names, check every letter carefully — don't stop at the first difference.`};
+}
+
+/* ---------- CLERICAL: 6-PAIR MATCHING (real exam format) ---------- */
+function gPairMatch(){
+  const N=R.pick([2,3,4,5]);
+  const alpha="ABCDEFGHJKLMNPQRSTVWXYZ".split("");
+  const LEN=R.pick([7,8]); // longer = harder
+  function randStr(){return Array.from({length:LEN},()=>R.pick(alpha)).join("")}
+  function diffStr(s){
+    const a=s.split(""),t=R.pick(["sub","swap"]);
+    if(t==="swap"&&LEN>=2){const k=R.int(0,LEN-2);[a[k],a[k+1]]=[a[k+1],a[k]];if(a.join("")!==s)return a.join("");}
+    const k=R.int(0,LEN-1);let r=R.pick(alpha);while(r===a[k])r=R.pick(alpha);a[k]=r;return a.join("");
+  }
+  const pairs=[];for(let i=0;i<6;i++)pairs.push(i<N?((s)=>[s,s])(randStr()):((s)=>[s,diffStr(s)])(randStr()));
+  const sh=R.shuf(pairs);
+  const tbl=sh.map(([a,b])=>`  ${a}   ${b}`).join("\n");
+  const choices=["2","3","4","5"];
+  return{topic:"Clerical Operations",mono:true,
+    q:`How many of the following pairs of letter groups are EXACTLY alike?\n\n${tbl}`,
+    choices,answer:N-2,
+    explain:`<b>${N} pairs</b> are exactly alike. Compare character by character — transposed adjacent letters (two letters swapped) are the hardest to catch. Never skim.`};
+}
+
+/* ---------- CLERICAL: WORDS WITH REPEATED LETTERS ---------- */
+const WORD_SENT=[
+  "The annual committee meeting will address changes to the office supply budget.",
+  "Please process all correspondence before the end of business on Friday afternoon.",
+  "The bookkeeper will prepare account statements for all department managers by Monday.",
+  "Staff members should submit their attendance records to the personnel office immediately.",
+  "The supervisor reviewed several proposals before making a recommendation to the board.",
+  "All employees are expected to follow the office procedures outlined in the handbook.",
+  "The secretary received letters addressed to the commissioner from different offices.",
+  "A successful application requires supporting documents and relevant reference materials.",
+  "The county office processes requests submitted before the deadline on Tuesday afternoon.",
+  "Records management involves proper filing and retrieval of official government documents.",
+  "The assistant director approved all budget transfers between departments last month.",
+  "Please contact the appropriate office with questions about your current application status.",
+  "The treasurer will present the financial report at the committee meeting on Thursday.",
+  "All staff were informed that the summer schedule would begin the first week of July.",
+  "The office manager assigned several priority tasks to members of the administrative staff.",
+  "Successful record keeping depends on accurate entry and consistent filing procedures.",
+  "The payroll department processes all employee checks every other week throughout the year.",
+  "Department heads submitted their annual reports well before the established due date.",
+  "The assessor reviewed every property deed submitted to the office before the closing.",
+  "Effective bookkeeping requires attention to detail and a good grasp of basic mathematics.",
+];
+function countRepeat(s){
+  const words=s.toLowerCase().replace(/[^a-z ]/g," ").split(" ").filter(w=>w.length>1);
+  return words.filter(w=>{const m={};for(const c of w){if(m[c])return true;m[c]=1;}return false;}).length;
+}
+function gWordRepeat(){
+  const sent=R.pick(WORD_SENT);
+  const correct=countRepeat(sent);
+  const m=mc(correct,[correct-1,correct+1,correct+2,Math.max(0,correct-2)],x=>String(x));
+  return{topic:"Clerical Operations",
+    q:`In the following sentence, how many words contain a letter that appears MORE THAN ONCE in that word?\n\n"${sent}"`,
+    ...m,
+    explain:`Count each word: does any letter appear twice or more within that single word? Ignore punctuation. The answer is <b>${correct}</b>. Check short words too — words like "will" (l×2) or "all" (l×2) count.`};
+}
+
+/* ---------- CLERICAL: RELATIVE ALPHABET DISTANCE ---------- */
+function gRelativeAlpha(){
+  const A="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const gap=R.int(2,5);
+  const zIdx=R.int(0,20-gap),yIdx=zIdx+gap;
+  const Z=A[zIdx],Y=A[yIdx];
+  const xIdx=R.int(0,25-gap);
+  const X=A[xIdx],ansIdx=xIdx+gap,ans=A[ansIdx];
+  const between=A.slice(zIdx+1,yIdx);
+  // build distractors: adjacent letters to ans, ensuring valid and distinct
+  const candSet=new Set([ans]);
+  const cands=[];
+  for(const d of [-1,1,-2,2,-3,3,4,-4]){const idx=ansIdx+d;if(idx>=0&&idx<26){const c=A[idx];if(!candSet.has(c)){candSet.add(c);cands.push(c);}}}
+  // pad with anything else if needed
+  for(let i=0;cands.length<3&&i<26;i++){const c=A[i];if(!candSet.has(c)){candSet.add(c);cands.push(c);}}
+  const m=mc(ans,cands.slice(0,3),x=>x);
+  return{topic:"Clerical Operations",
+    q:`Which letter is as far after ${X} in the alphabet as ${Y} is after ${Z}?`,
+    ...m,
+    explain:`From ${Z} to ${Y}: letters between them are (${between}) — ${gap} steps apart. Count ${gap} after ${X}: <b>${ans}</b>. Same gap, different starting point.`};
+}
+
+/* ---------- CLERICAL: PATTERN COUNTING IN DIGIT STRING ---------- */
+function gDigitPattern(){
+  const type=R.pick(["odd","even"]);
+  const target=R.pick([6,7,8,9]);
+  const prec=R.pick([2,3,4,5,7].filter(x=>x!==target));
+  const trigPool=type==="even"?[0,2,4,6,8]:[1,3,5,7,9];
+  // nonPrec: random digit that is NOT prec, so it can never accidentally start a match
+  const np=()=>{let v=R.int(0,9);while(v===prec)v=R.int(0,9);return v;};
+  // Build string with EXACTLY N embedded [trigger, prec, target] patterns
+  // All padding uses np() so no accidental matches are possible
+  const N=R.pick([2,3,4]);
+  const parts=[];
+  parts.push(...Array.from({length:R.int(3,5)},np)); // start padding
+  for(let i=0;i<N;i++){
+    parts.push(R.pick(trigPool)); // even/odd trigger
+    parts.push(prec);             // prec digit
+    parts.push(target);           // target digit
+    if(i<N-1) parts.push(...Array.from({length:R.int(2,4)},np)); // separator (all non-prec)
+  }
+  parts.push(...Array.from({length:R.int(3,5)},np)); // end padding
+  const str=parts.join("");
+  const correct=N; // guaranteed by construction
+  const FIXED_CHOICES=["2","3","4","5"];
+  const answer=correct-2; // N is 2,3,4 → answer index 0,1,2
+  return{topic:"Clerical Operations",mono:true,
+    q:"In the following list of numbers, how many times does "+target+" come just after "+prec+" when "+prec+" comes just after an "+type+" number?\n\n  "+str,
+    choices:FIXED_CHOICES,answer,
+    explain:"Scan left to right. Find every "+prec+" that follows an "+type+" number, then check if "+target+" follows that "+prec+". Total count = <b>"+correct+"</b>. Mark each qualifying triplet as you go — circle each match as you find it."};
+}
+/* ---------- CLERICAL: CODING TABLE (keep) ---------- */
+function mutate(s){
+  const ch=s.split(""),i=R.int(0,ch.length-1),c=ch[i];
+  if(/[0-9]/.test(c)){let d=String(R.int(0,9));while(d===c)d=String(R.int(0,9));ch[i]=d;}
+  else if(/[a-z]/i.test(c)){const L="abcdefghijklmnopqrstuvwxyz".split("");let n=R.pick(L);while(n.toLowerCase()===c.toLowerCase())n=R.pick(L);ch[i]=(c===c.toUpperCase())?n.toUpperCase():n}
+  return ch.join("");
+}
+function gCoding(){
+  const L=["P","L","R","M","T","S","K","D","B","N"],dg=R.shuf([0,1,2,3,4,5,6,7,8,9]),map={};
+  L.forEach((x,i)=>map[x]=dg[i]);
+  const len=R.int(5,6);let w="";for(let i=0;i<len;i++)w+=R.pick(L);
+  const code=w.split("").map(c=>map[c]).join("");
+  function diffCode(){const a=code.split(""),k=R.int(1,2),idxs=R.shuf(a.map((_,i)=>i)).slice(0,k);for(const i of idxs){let d=String(R.int(0,9));while(d===a[i])d=String(R.int(0,9));a[i]=d;}return a.join("");}
+  const ds=new Set();let guard=0;while(ds.size<3&&guard++<60){const c=diffCode();if(c!==code)ds.add(c);}
+  const m=mc(code,[...ds],x=>x);
+  const r1=L.slice(0,5).map(x=>x+"="+map[x]).join("   "),r2=L.slice(5).map(x=>x+"="+map[x]).join("   ");
+  return{topic:"Clerical Operations",mono:true,
+    q:`CODE TABLE\n${r1}\n${r2}\n\nConvert this letter group to its number code:\n\n   ${w}`,
+    ...m,
+    explain:`Replace each letter using the table: ${w.split("").map(c=>c+"→"+map[c]).join(", ")} = <b>${code}</b>. Work left to right, one letter at a time — transposing two digits is the most common mistake.`};
+}
+
+/* ---------- ARITHMETIC COMPUTATION (real 3-problem format) ---------- */
+function genSubByType(type){
+  const d1=x=>x.toFixed(1),d2=x=>x.toFixed(2);
+  let result,line;
+  if(type==="mulDec"){
+    const a=R.int(150,800),b=Math.round((R.int(110,2500)/10)*10)/10;
+    result=Math.round(a*b*100)/100;
+    line="Multiply: "+comma(a)+" by "+d1(b);}
+  else if(type==="divDec"){
+    const b=Math.round((R.int(50,3000)/10)*10)/10;
+    const ans=Math.round((R.int(20,600)+(R.int(0,9)/10))*10)/10;
+    const a=Math.round(b*ans*100)/100;
+    result=ans;
+    line="Divide: "+comma(a)+" by "+d1(b);}
+  else if(type==="addMulti"){
+    const n1=R.int(1000,99000);
+    const n2=Math.round((R.int(1000,90000)+(R.int(1,9)/10))*10)/10;
+    const n3=Math.round((R.int(10,999)+(R.int(1,99)/100))*100)/100;
+    result=Math.round((n1+n2+n3)*100)/100;
+    line="Add: "+comma(n1)+" plus "+d1(n2)+" plus "+d2(n3);}
+  else if(type==="subDec"){
+    const b_base=R.int(200,5000),b=Math.round((b_base+(R.int(1,99)/100))*100)/100;
+    const a=Math.round((b_base+R.int(2000,12000)+(R.int(1,9)/10))*10)/10;
+    result=Math.round((a-b)*100)/100;
+    line="Subtract: "+d2(b)+" from "+d1(a);}
+  else{
+    const frac=R.pick([[2,"one-half"],[3,"one-third"],[4,"one-fourth"],[5,"one-fifth"]]);
+    const x=Math.round((R.int(500,9000)+(R.int(1,9)/10))*10)/10;
+    result=Math.round(x/frac[0]*1000)/1000;
+    line="Multiply: "+frac[1]+" by "+d1(x);}
+  return{result,line};
+}
+// Always use 3 DIFFERENT operation types — exactly like the real exam (Multiply, Divide, Add)
+function gComputation3(){
+  const mulTypes=["mulDec","fracMul"],divTypes=["divDec","subDec"];
+  const t1=R.pick(mulTypes),t2=R.pick(divTypes),t3="addMulti";
+  const [p1,p2,p3]=R.shuf([t1,t2,t3]).map(genSubByType);
+  const SUM=Math.round((p1.result+p2.result+p3.result)*1000)/1000;
+  const mode=R.pick(["sum","avg","pct"]);
+  let correct,dir,stem,finalLine;
+  if(mode==="sum"){correct=Math.round(SUM);
+    dir="Solve each of the three problems below. Add the three answers together (this is the SUM). ROUND the SUM to the nearest whole number.";
+    stem="The SUM of the answers to the three problems above, ROUNDED to the nearest whole number, is";
+    finalLine="SUM = "+p1.result+" + "+p2.result+" + "+p3.result+" = "+SUM+". Rounded = <b>"+correct+"</b>.";}
+  else if(mode==="avg"){const avg=SUM/3;correct=Math.round(avg);
+    dir="Solve each of the three problems below. Add the three answers together (SUM). Divide the SUM by 3 to find the AVERAGE. ROUND the AVERAGE to the nearest whole number.";
+    stem="The AVERAGE of the answers to the three problems above, ROUNDED to the nearest whole number, is";
+    finalLine="SUM = "+SUM+". Average = "+SUM+" ÷ 3 = "+Math.round(avg*1000)/1000+". Rounded = <b>"+correct+"</b>.";}
+  else{const pct=R.pick([10,14,15,20,25,28,30,35,40,50]);correct=Math.round(SUM*pct/100);
+    dir="Solve each of the three problems below. Add the three answers together (SUM). Then find "+pct+"% of the SUM. ROUND to the nearest whole number.";
+    stem=pct+"% of the SUM of the answers to the three problems above, ROUNDED to the nearest whole number, is";
+    finalLine="SUM = "+SUM+". "+pct+"% of "+SUM+" = "+Math.round(SUM*pct/100*1000)/1000+". Rounded = <b>"+correct+"</b>.";}
+  const errorD=new Set();
+  if(mode==="sum"){errorD.add(Math.round(p1.result+p2.result));errorD.add(Math.round(p2.result+p3.result));errorD.add(Math.round(SUM)+R.pick([1,2,-1,-2]));}
+  else if(mode==="avg"){errorD.add(Math.round(SUM));errorD.add(Math.round((p1.result+p2.result)/2));errorD.add(correct+R.pick([2,-2,3,-3,5]));}
+  else{const pN=Number(dir.match(/\d+(?=%)/)?.[0]||"10");errorD.add(Math.round(SUM));errorD.add(Math.round(SUM*pN/10));errorD.add(correct+R.pick([2,-2,5,-5]));}
+  const wrongs=new Set([...errorD].filter(w=>w!==correct&&w>0));
+  let g=0;const fb=[1,2,3,5,8,10,15,-1,-2,-3,-5,-8];
+  while(wrongs.size<3&&g++<60){const w=correct+R.pick(fb);if(w!==correct&&w>0)wrongs.add(w);}
+  const wArr=[...wrongs].slice(0,3);
+  const isNone=Math.random()<0.33;
+  let choices,answer;
+  if(isNone){choices=[...wArr.map(String),"none of the above"];answer=3;}
+  else{const slot=R.int(0,2);wArr[slot]=correct;choices=[...wArr.map(String),"none of the above"];answer=slot;}
+  return{topic:"Arithmetic Computation",mono:true,calc:true,choices,answer,
+    q:"DIRECTIONS: "+dir+"\n\n  "+p1.line+" =\n  "+p2.line+" =\n  "+p3.line+" =\n\n"+stem,
+    explain:"• "+p1.line+" = <b>"+p1.result+"</b>\n• "+p2.line+" = <b>"+p2.result+"</b>\n• "+p3.line+" = <b>"+p3.result+"</b>\n"+finalLine+"\nRemember: if your answer doesn't match A, B, or C → choose <b>none of the above</b>."};
+}
+function RR(a,b){return R.int(a,b)}
+
+/* ---------- ARITHMETIC REASONING (multi-step, keep) ---------- */
+function gReasoning(){
+  const t=R.pick(["ratetime","overtime","taxtotal","discountqty","unitcost","avgproject","fracremain","percentmore","mixedinvoice","complement","rateperiod","splitcost"]);
+  let q,correct,distract,fmt=comma,how="";
+  if(t==="ratetime"){const ph=R.int(8,20),hrs=R.int(5,8),days=R.pick([4,5,6]);correct=ph*hrs*days;
+    q=`A clerk files ${ph} folders per hour, works ${hrs} hours a day, ${days} days a week. How many folders are filed in one week?`;
+    distract=[ph*hrs,ph*days,ph*(hrs+1)*days,correct+ph];how=`${ph}/hr × ${hrs} hrs = ${comma(ph*hrs)}/day × ${days} days = ${comma(correct)}.`;}
+  else if(t==="overtime"){const rate=R.int(15,28),h=R.int(43,52),reg=40*rate,ot=(h-40)*rate*1.5;correct=Math.round((reg+ot)*100)/100;fmt=money;
+    q=`An employee earns ${money(rate)} per hour for the first 40 hours and time-and-a-half (1.5×) beyond 40. If they worked ${h} hours, what were the gross wages?`;
+    distract=[Math.round(h*rate*100)/100,Math.round((reg+(h-40)*rate)*100)/100,reg,correct+rate];how=`Regular: 40 × ${money(rate)} = ${money(reg)}. OT: ${h-40} hrs × ${money(rate)} × 1.5 = ${money(ot)}. Total = ${money(correct)}.`;}
+  else if(t==="taxtotal"){const qty=R.int(6,40),price=R.int(3,30),tax=R.pick([5,7,8,10]),sub=qty*price;correct=Math.round(sub*(100+tax))/100;fmt=money;
+    q=`An office bought ${qty} items at ${money(price)} each. With ${tax}% sales tax added, what was the total cost?`;
+    distract=[sub,Math.round(sub*tax/100*100)/100,Math.round(sub*(100-tax))/100,correct+price];how=`Subtotal = ${qty} × ${money(price)} = ${money(sub)}. Tax = ${tax}% = ${money(Math.round(sub*tax/100*100)/100)}. Total = ${money(correct)}.`;}
+  else if(t==="discountqty"){const qty=R.int(5,30),price=R.int(4,40),d=R.pick([10,15,20,25]),sub=qty*price;correct=Math.round(sub*(100-d))/100;fmt=money;
+    q=`Boxes cost ${money(price)} each. An office orders ${qty} and receives a ${d}% discount. What is the final cost?`;
+    distract=[sub,Math.round(sub*d/100*100)/100,Math.round(price*(100-d))/100,correct+price];how=`Subtotal = ${qty} × ${money(price)} = ${money(sub)}. Discount = ${d}% = ${money(Math.round(sub*d/100*100)/100)}. Final = ${money(correct)}.`;}
+  else if(t==="unitcost"){const u=R.pick([6,8,12,15,24]),per=R.int(2,15),total=u*per,take=R.int(2,u-1);correct=take*per;fmt=money;
+    q=`A case of ${u} reams costs ${money(total)}. At that rate, what is the cost of ${take} reams?`;
+    distract=[Math.round(total/take),per,correct+per,Math.round(total/u*(take+1))];how=`Per ream = ${money(total)} ÷ ${u} = ${money(per)}. × ${take} = ${money(correct)}.`;}
+  else if(t==="avgproject"){const days=R.pick([5,6]),pd=R.int(40,90),total=days*pd,proj=R.pick([20,22,24]);correct=pd*proj;
+    q=`A clerk processed ${comma(total)} claims over ${days} days. At the same daily rate, how many would be processed in ${proj} days?`;
+    distract=[Math.round(total/proj),total+proj,pd*(proj+1),correct-pd];how=`Daily rate = ${comma(total)} ÷ ${days} = ${comma(pd)}/day. × ${proj} = ${comma(correct)}.`;}
+  else if(t==="fracremain"){const den=R.pick([3,4,5,6]),total=den*R.int(8,40),un=R.int(1,den-1),used=total*un/den;correct=total-used;
+    q=`Of ${comma(total)} forms in a drawer, ${un}/${den} were used. How many forms are LEFT?`;
+    distract=[used,Math.round(total/den),total-Math.round(total/den),correct-den];how=`Used = ${un}/${den} of ${comma(total)} = ${comma(used)}. Left = ${comma(total)} − ${comma(used)} = ${comma(correct)}.`;}
+  else if(t==="percentmore"){const base=R.int(5,30)*20,p=R.pick([10,15,20,25,40]);correct=Math.round(base*(100+p))/100;
+    q=`A clerk handled ${comma(base)} cases last month and ${p}% MORE this month. How many cases this month?`;
+    distract=[Math.round(base*p/100),base+p,Math.round(base*(100-p)/100),correct+base];how=`Increase = ${p}% of ${comma(base)} = ${comma(base*p/100)}. New total = ${comma(base)} + ${comma(base*p/100)} = ${comma(correct)}.`;}
+  else if(t==="complement"){
+    // "Of X people, Y% are Z. How many are NOT Z?" — matches official guide sample exactly
+    const total=R.pick([200,250,300,400,500,600,800,1000]);
+    const pct=R.pick([10,12,14,15,18,20,22,25,30]);
+    const roles=R.pick([["supervisors","clerks"],["managers","staff"],["part-time","full-time"],["administrators","support staff"],["physicians","non-physicians"]]);
+    correct=Math.round(total*(100-pct)/100);
+    q="Of the "+comma(total)+" employees at this agency, "+pct+"% are "+roles[0]+". How many employees are NOT "+roles[0]+"?";
+    distract=[Math.round(total*pct/100),total-pct,total-(100-pct),correct+pct];
+    how=(100-pct)+"% are NOT "+roles[0]+". "+comma(total)+" × "+(100-pct)+"% = "+comma(correct)+".";}
+  else if(t==="rateperiod"){
+    // "If a clerk processes X forms per hour, how long to process Y forms?"
+    const rate=R.pick([8,10,12,15,20,24,25,30]);
+    const hrs=R.int(3,16);const total=rate*hrs;
+    correct=hrs;
+    q="A clerk can process "+comma(total)+" forms at a rate of "+rate+" forms per hour. How many HOURS will it take to process all "+comma(total)+" forms?";
+    distract=[rate*total,Math.round(total/rate+1),Math.round(total*rate),Math.max(1,hrs-1)];
+    how=comma(total)+" ÷ "+rate+" per hour = <b>"+hrs+" hours</b>.";}
+  else if(t==="splitcost"){
+    // shared cost split among workers/departments
+    const people=R.pick([3,4,5,6,8,10]);const total=people*R.int(15,80)*5;
+    const share=total/people;correct=share;fmt=money;
+    q="A total cost of "+money(total)+" is to be divided equally among "+people+" departments. What is each department's share?";
+    distract=[total*people,Math.round(total/people+10),Math.round(total/(people+1)),share-5];
+    how=money(total)+" ÷ "+people+" = <b>"+money(share)+"</b> per department.";}
+  else{const c=R.int(8,30),p=R.int(3,45),e=R.int(3,12),p2=R.int(5,30);correct=c*p+e*p2;fmt=money;
+    q=`A clerk processed ${c} invoices at ${money(p)} each and ${e} at ${money(p2)} each. What was the TOTAL?`;
+    distract=[c*p2+e*p,(c+e)*p,correct+10,correct-p2];how=`(${c}×${money(p)}) + (${e}×${money(p2)}) = ${money(c*p)} + ${money(e*p2)} = ${money(correct)}.`;}
+  const m=mc(correct,distract,fmt);
+  return{topic:"Arithmetic Reasoning",...m,q,calc:true,
+    explain:`<b>Step by step:</b> ${how} Read the whole problem first, write out each step — the calculator handles the numbers.`};
+}
+
+/* ---------- RECORD KEEPING: LEDGER RUNNING BALANCE ---------- */
+function gLedger(){
+  const start=R.int(60,150)*10;let bal=start;const items=[];const n=R.int(3,5);
+  for(let i=0;i<n;i++){const dep=Math.random()<0.5,amt=R.int(8,55)*5;
+    if(dep){bal+=amt;items.push("+ Deposit    "+comma(amt).padStart(7));}
+    else{bal-=amt;items.push("− Payment    "+comma(amt).padStart(7));}}
+  const m=mc(bal,[bal+50,bal-50,start,bal+100],x=>comma(x));
+  return{topic:"Record Keeping",mono:true,calc:true,...m,
+    q:`Keep a RUNNING BALANCE. Apply each entry to the opening balance (add deposits, subtract payments).\n\nOpening balance:  ${comma(start)}\n${items.join("\n")}\n\nWhat is the ending balance?`,
+    explain:`Start at ${comma(start)}, apply each line in order. Ending balance = <b>${comma(bal)}</b>. This is one of the most common question types — practice until it feels automatic.`};
+}
+
+/* ---------- RECORD KEEPING: TABLE QUESTIONS ---------- */
+function gRecordKeeping(){
+  if(Math.random()<0.4)return gLedger();
+  const depts=R.shuf(["Payroll","Purchasing","Records","Mailroom"]).slice(0,3);
+  const months=["Jan","Feb","Mar"];
+  const data=depts.map(()=>months.map(()=>R.int(4,40)*25));
+  const pad=(s,n)=>String(s).padStart(n);
+  const tbl="          "+months.map(m=>pad(m,6)).join("")+"\n"+
+    depts.map((d,i)=>d.padEnd(10)+data[i].map(v=>pad(comma(v),6)).join("")).join("\n");
+  const mode=R.pick(["rowTotal","colTotal","highest","diff","avg","pct","weeklyAvg"]);
+  let q,correct,distract,how,fmt=comma;
+  if(mode==="rowTotal"){const r=R.int(0,2);correct=data[r].reduce((a,b)=>a+b,0);
+    q=`${tbl}\n\nWhat was the TOTAL expenditure for ${depts[r]} over the three months?`;
+    distract=[correct+25,correct-25,correct+100,data[r][0]+data[r][1]];how=`${data[r].map(comma).join(" + ")} = ${comma(correct)}.`;}
+  else if(mode==="colTotal"){const c=R.int(0,2);correct=data.reduce((a,row)=>a+row[c],0);
+    q=`${tbl}\n\nWhat was the COMBINED total spent by all departments in ${months[c]}?`;
+    distract=[correct+50,correct-50,correct+25,data[0][c]+data[1][c]];how=`Add the ${months[c]} column: ${data.map(r=>comma(r[c])).join(" + ")} = ${comma(correct)}.`;}
+  else if(mode==="highest"){let best=-1,bd="";depts.forEach((d,i)=>{const s=data[i].reduce((a,b)=>a+b,0);if(s>best){best=s;bd=d}});
+    return{topic:"Record Keeping",mono:true,calc:true,q:`${tbl}\n\nWhich department had the HIGHEST total expenditure over all three months?`,
+      choices:depts.slice(),answer:depts.indexOf(bd),
+      explain:`Total each row: ${depts.map((d,i)=>d+" = "+comma(data[i].reduce((a,b)=>a+b,0))).join(", ")}. Highest is <b>${bd}</b>.`};}
+  else if(mode==="avg"){const r=R.int(0,2);const s=data[r].reduce((a,b)=>a+b,0);correct=Math.round(s/3);
+    q=`${tbl}\n\nWhat was ${depts[r]}'s AVERAGE monthly expenditure (nearest dollar)?`;
+    distract=[correct+25,correct-25,s,correct+10];how=`Total = ${comma(s)} ÷ 3 months = ${comma(correct)}.`;}
+  else if(mode==="pct"){const grand=data.reduce((a,row)=>a+row.reduce((x,y)=>x+y,0),0),r=R.int(0,2),rt=data[r].reduce((a,b)=>a+b,0);correct=Math.round(rt/grand*100);fmt=x=>x+"%";
+    q=`${tbl}\n\nApproximately what PERCENT of all spending was by ${depts[r]}? (nearest whole %)`;
+    distract=[correct+5,correct-5,correct+10,Math.max(1,correct-10)];how=`${depts[r]} = ${comma(rt)}; grand total = ${comma(grand)}. ${comma(rt)} ÷ ${comma(grand)} ≈ ${correct}%.`;}
+  else if(mode==="weeklyAvg"){const r=R.int(0,2);const annual=data[r].reduce((a,b)=>a+b,0)*R.int(4,8);const wkly=Math.round(annual/52*10)/10;correct=wkly;fmt=x=>x.toFixed(1);
+    q=`${tbl}\n\n(${depts[r]}'s three-month figure represents one quarter of annual spending)\nWhat was the average amount spent per WEEK (52 weeks) by ${depts[r]} for the full year? Round to the nearest tenth.`;
+    distract=[Math.round((wkly+0.4)*10)/10,Math.round((wkly-0.4)*10)/10,Math.round((wkly+0.9)*10)/10,Math.round((wkly-0.9)*10)/10];
+    how=`Annual total = ${comma(annual)}. ÷ 52 weeks = <b>${wkly.toFixed(1)}</b> per week.`;}
+  else{const t1=data[0].reduce((a,b)=>a+b,0),t2=data[1].reduce((a,b)=>a+b,0);correct=Math.abs(t1-t2);
+    q=`${tbl}\n\nWhat is the DIFFERENCE between the three-month totals of ${depts[0]} and ${depts[1]}?`;
+    distract=[correct+25,correct-25,t1+t2,correct+50];how=`${depts[0]} = ${comma(t1)}, ${depts[1]} = ${comma(t2)}. Difference = ${comma(correct)}.`;}
+  const m=mc(correct,distract,fmt);
+  return{topic:"Record Keeping",mono:true,calc:true,...m,q,explain:`${how}`};
+}
+
+/* ===================== RECORD KEEPING SETS (2 questions, 1 table) ===================== */
+function mkPct(vals,total){
+  if(!total)return vals.map(()=>0);
+  const p=vals.map(v=>Math.round(v/total*100));
+  const diff=100-p.reduce((a,b)=>a+b,0); p[p.length-1]+=diff; return p;
+}
+function padL(s,n){return String(s).padStart(n);}
+function padR(s,n){return String(s).padEnd(n);}
+
+function genSetA(){
+  const typePool=R.shuf(["Road Conditions","Drunk Drivers","Speeding","Weather","Unknown","Equipment"]).slice(0,4);
+  const loc1=R.pick(["Location 1","District 1","Region A","Site A"]);
+  const loc2=R.pick(["Location 2","District 2","Region B","Site B"]);
+  const d1=typePool.map(()=>R.int(5,35)), d2=typePool.map(()=>R.int(5,35));
+  const t1=d1.reduce((a,b)=>a+b,0), t2=d2.reduce((a,b)=>a+b,0);
+  const p1=mkPct(d1,t1), p2=mkPct(d2,t2);
+  const title="INCIDENTS BY TYPE AND LOCATION, FOR THE YEAR";
+  const lines=[
+    title,
+    padR("TYPE",16)+padL(loc1,12)+"      "+loc2,
+    padR("",16)+padL("No.",5)+"  Pct    "+padL("No.",5)+"  Pct",
+    ...typePool.map((t,i)=>padR(t,16)+padL(d1[i],5)+"  "+padL(p1[i],3)+"%    "+padL(d2[i],5)+"  "+padL(p2[i],3)+"%"),
+    padR("TOTALS",16)+padL(t1,5)+" 100%    "+padL(t2,5)+" 100%"
+  ];
+  const tbl=lines.join("\n");
+  const BASE="The next 2 questions are based on this table:\n\n"+tbl;
+
+  const comb=typePool.map((t,i)=>({t,n:d1[i]+d2[i]})).sort((a,b)=>b.n-a.n);
+  const second=comb[1];
+  const q1={topic:"Record Keeping",mono:true,setOf:2,calc:true,setIdx:1,
+    q:BASE+"\n\nQuestion 1 of 2 — Which type had the SECOND HIGHEST combined total for BOTH locations?",
+    choices:typePool.slice(), answer:typePool.indexOf(second.t),
+    explain:"Combined totals: "+comb.map(x=>x.t.split(" ")[0]+"="+x.n).join(", ")+". Second highest is <b>"+second.t+"</b> ("+second.n+" combined)."};
+
+  const li=R.pick([0,1]); const lName=li?loc2:loc1; const lTot=li?t2:t1;
+  const wkly=Math.round(lTot/52*10)/10;
+  const dw=[Math.round((wkly+0.4)*10)/10,Math.round(Math.max(0.1,wkly-0.4)*10)/10,Math.round((wkly+0.9)*10)/10,Math.round(Math.max(0.1,wkly-0.9)*10)/10];
+  const m2=mc(wkly,dw,x=>x.toFixed(1));
+  const q2={topic:"Record Keeping",mono:true,setOf:2,calc:true,setIdx:2,
+    q:BASE+"\n\nQuestion 2 of 2 — What was the average number of incidents per WEEK in "+lName+" for the year (52 weeks)? Round to nearest tenth.",
+    ...m2, explain:lName+" total = "+lTot+". Divide by 52 weeks: "+lTot+" ÷ 52 = <b>"+wkly.toFixed(1)+"</b>. Use your calculator, then round to one decimal place."};
+  return [q1,q2];
+}
+function genSetB(){
+  const depts=R.shuf(["Payroll","Purchasing","Records","Mailroom"]).slice(0,4);
+  const qnames=["Q1","Q2","Q3"];
+  const data=depts.map(()=>qnames.map(()=>R.int(4,40)*50));
+  const totals=data.map(row=>row.reduce((a,b)=>a+b,0));
+  const title="DEPARTMENTAL EXPENSES BY QUARTER";
+  const lines=[
+    title,
+    padR("DEPARTMENT",14)+qnames.map(q=>padL(q,9)).join("")+padL("TOTAL",10),
+    ...depts.map((d,i)=>padR(d,14)+data[i].map(v=>padL("$"+comma(v),9)).join("")+padL("$"+comma(totals[i]),10)),
+    padR("TOTALS",14)+qnames.map((_,c)=>padL("$"+comma(data.reduce((a,row)=>a+row[c],0)),9)).join("")+padL("$"+comma(totals.reduce((a,b)=>a+b,0)),10)
+  ];
+  const tbl=lines.join("\n");
+  const BASE="The next 2 questions are based on this table:\n\n"+tbl;
+
+  const sorted=[...depts].sort((a,b)=>totals[depts.indexOf(b)]-totals[depts.indexOf(a)]);
+  const best=sorted[0];
+  const q1={topic:"Record Keeping",mono:true,setOf:2,calc:true,setIdx:1,
+    q:BASE+"\n\nQuestion 1 of 2 — Which department had the HIGHEST total expenses over the three quarters?",
+    choices:depts.slice(), answer:depts.indexOf(best),
+    explain:"Row totals: "+depts.map((d,i)=>d+"=$"+comma(totals[i])).join(", ")+". Highest is <b>"+best+"</b> ($"+comma(totals[depts.indexOf(best)])+")."};
+
+  const ri=R.int(0,3);
+  const avg=Math.round(totals[ri]/3);
+  const dm=mc(avg,[avg+50,avg-50,avg+100,avg-100],x=>"$"+comma(x));
+  const q2={topic:"Record Keeping",mono:true,setOf:2,calc:true,setIdx:2,
+    q:BASE+"\n\nQuestion 2 of 2 — What was the AVERAGE quarterly expense for "+depts[ri]+"?",
+    ...dm, explain:depts[ri]+" total = $"+comma(totals[ri])+". ÷ 3 quarters = <b>$"+comma(avg)+"</b>. Add all three quarters on your calculator, then divide by 3."};
+  return [q1,q2];
+}
+function genSetC(){
+  const units=R.shuf(["Administration","Finance","Records","Operations"]).slice(0,4);
+  const months=["January","February","March"];
+  const data=units.map(()=>months.map(()=>R.int(10,80)));
+  const rowTot=data.map(row=>row.reduce((a,b)=>a+b,0));
+  const colTot=months.map((_,c)=>data.reduce((a,row)=>a+row[c],0));
+  const grand=rowTot.reduce((a,b)=>a+b,0);
+  const title="DOCUMENTS PROCESSED BY UNIT AND MONTH";
+  const lines=[
+    title,
+    padR("UNIT",16)+months.map(m=>padL(m.slice(0,3),8)).join("")+padL("TOTAL",8),
+    ...units.map((u,i)=>padR(u,16)+data[i].map(v=>padL(v,8)).join("")+padL(rowTot[i],8)),
+    padR("TOTALS",16)+colTot.map(v=>padL(v,8)).join("")+padL(grand,8)
+  ];
+  const tbl=lines.join("\n");
+  const BASE="The next 2 questions are based on this table:\n\n"+tbl;
+
+  const ci=R.int(0,2);
+  const colSum=colTot[ci];
+  const dm1=mc(colSum,[colSum+R.int(5,20),colSum-R.int(5,20),colSum+R.int(21,50),colSum-R.int(21,50)],x=>String(x));
+  const q1={topic:"Record Keeping",mono:true,setOf:2,calc:true,setIdx:1,
+    q:BASE+"\n\nQuestion 1 of 2 — What was the TOTAL number of documents processed by ALL units in "+months[ci]+"?",
+    ...dm1, explain:"Add the "+months[ci].slice(0,3)+" column: "+units.map((_,i)=>data[i][ci]).join(" + ")+" = <b>"+colSum+"</b>."};
+
+  const ui=R.int(0,3);
+  const pct=Math.round(rowTot[ui]/grand*100);
+  const dp=mc(pct,[pct+5,Math.max(1,pct-5),pct+10,Math.max(1,pct-10)],x=>x+"%");
+  const q2={topic:"Record Keeping",mono:true,setOf:2,calc:true,setIdx:2,
+    q:BASE+"\n\nQuestion 2 of 2 — What percent of the GRAND TOTAL came from "+units[ui]+"? (nearest whole percent)",
+    ...dp, explain:units[ui]+" total = "+rowTot[ui]+". Grand total = "+grand+". "+rowTot[ui]+" ÷ "+grand+" = <b>"+pct+"%</b>. Divide on calculator, multiply by 100, round."};
+  return [q1,q2];
+}
+function genSetD(){
+  // Running balance ledger — matches "maintaining a record system using running balances"
+  const fund=R.pick(["Office Petty Cash","Supply Fund","Departmental Expense Account","Administrative Fund"]);
+  const start=R.int(8,25)*50;
+  const DESC_OUT=R.shuf(["Office supplies","Postage stamps","Printer paper","Client refreshments","Courier fees","Copy toner","Desk supplies","Postage meter"]);
+  const DESC_IN=R.shuf(["Replenishment","Fund deposit","Reimbursement","Budget transfer"]);
+  const n=R.int(4,6);const items=[];let bal=start;
+  for(let i=0;i<n;i++){
+    const isIn=i>0&&i===n-2&&Math.random()<0.5; // one replenishment in middle
+    const amt=isIn?R.int(3,10)*50:R.int(1,9)*R.pick([5,10,25]);
+    if(isIn){bal+=amt;items.push({desc:DESC_IN[0],sign:"+",amt,bal});}
+    else{bal-=amt;items.push({desc:DESC_OUT[i<DESC_OUT.length?i:0],sign:"−",amt,bal});}
+  }
+  const endBal=bal;
+  const totalOut=items.filter(x=>x.sign==="−").reduce((a,x)=>a+x.amt,0);
+  const totalIn=items.filter(x=>x.sign==="+").reduce((a,x)=>a+x.amt,0);
+  const pad6=v=>padL(v,6);
+  const lines=[
+    fund.toUpperCase()+" — RUNNING BALANCE LEDGER",
+    padR("DESCRIPTION",26)+padL("DEBIT",8)+padL("CREDIT",8)+padL("BALANCE",10),
+    padR("Opening Balance",26)+padL("",8)+padL("",8)+padL("$"+comma(start),10),
+    ...items.map(x=>padR(x.desc,26)+(x.sign==="−"?padL("$"+comma(x.amt),8)+padL("",8):padL("",8)+padL("$"+comma(x.amt),8))+padL("$"+comma(x.bal),10))
+  ];
+  const tbl=lines.join("\n");
+  const BASE="The next 2 questions are based on this ledger:\n\n"+tbl;
+
+  const dm1=mc(endBal,[endBal+R.int(5,25)*5,endBal-R.int(5,25)*5,start,endBal+R.int(1,4)*25],x=>"$"+comma(x));
+  const q1={topic:"Record Keeping",mono:true,setOf:2,calc:true,setIdx:1,
+    q:BASE+"\n\nQuestion 1 of 2 — What is the ENDING BALANCE of the fund?",
+    ...dm1,
+    explain:"Start at $"+comma(start)+" and apply each row in order (add credits, subtract debits). Ending balance = <b>$"+comma(endBal)+"</b>. This is a running balance — each row builds on the one before it."};
+
+  const dm2=mc(totalOut,[totalOut+R.int(5,20)*5,totalOut-R.int(5,20)*5,totalIn,endBal],x=>"$"+comma(x));
+  const q2={topic:"Record Keeping",mono:true,setOf:2,calc:true,setIdx:2,
+    q:BASE+"\n\nQuestion 2 of 2 — What was the TOTAL amount WITHDRAWN (debited) from the fund during this period?",
+    ...dm2,
+    explain:"Add only the DEBIT column entries: "+items.filter(x=>x.sign==="−").map(x=>"$"+comma(x.amt)).join(" + ")+" = <b>$"+comma(totalOut)+"</b>. Ignore credits and the starting balance."};
+  return [q1,q2];
+}
+function gRecordSet(){ return R.pick([genSetA,genSetB,genSetC,genSetD])(); }
+
+
+/* topic -> generator(s) */
+const GEN={
+  "Spelling":[gSpelling],
+  "Alphabetizing":[()=>gFiling("Alphabetizing")],
+  "Record Keeping":[gRecordKeeping],
+  "Clerical Operations":[gPairMatch,gWordRepeat,gRelativeAlpha,gDigitPattern,gCoding,()=>gFiling("Clerical Operations")],
+  "Arithmetic Computation":[gComputation3],
+  "Arithmetic Reasoning":[gReasoning]
+};
+function sigOf(q){
+  const t=q.topic,p=q.q;
+  if(t==="Spelling")return "sp:"+q.choices[q.answer];
+  if(/exactly alike/.test(p))return "cmp";
+  if(/CODE TABLE/.test(p))return "code";
+  if(/as far after/.test(p))return "relalpha";
+  if(/MORE THAN ONCE in that word/.test(p))return "wrepeat:"+p.slice(60,90);
+  if(/come just after/.test(p))return "digpat";
+  if(/filed/.test(p)||/alphabetical order/.test(p))return "file";
+  if(/DIRECTIONS: Solve each problem/.test(p))return "comp3:"+p.slice(60,80);
+  if(t==="Record Keeping"){
+    if(/running balance|ending balance|Opening balance/.test(p))return "rk:bal";
+    if(/TOTAL expenditure for/.test(p))return "rk:rowtot";
+    if(/COMBINED total/.test(p))return "rk:coltot";
+    if(/HIGHEST/.test(p))return "rk:high";
+    if(/AVERAGE/.test(p))return "rk:avg";
+    if(/PERCENT|percent/.test(p))return "rk:pct";
+    if(/DIFFERENCE/.test(p))return "rk:diff";
+  }
+  return t+"|"+p.replace(/[0-9.,$]/g,"#").slice(0,34);
+}
+let recent=[]; const RECENT=5;
+function freshQ(fn){
+  let q;
+  for(let i=0;i<16;i++){ q=fn(); if(!recent.includes(sigOf(q)))break; }
+  recent.push(sigOf(q)); while(recent.length>RECENT)recent.shift();
+  return q;
+}
+function makeQ(topic){ const pool=GEN[topic]||GEN["Spelling"]; return freshQ(()=>R.pick(pool)()); }
+function makeMixed(){ return freshQ(()=>{ const t=R.pick(EXAMS[EXAM].topics); return R.pick(GEN[t])(); }); }
+
+/* ===================== PROGRESS ===================== */
+function pkey(){return "cs_data_"+(PERSON||"anon")+"_"+EXAM}
+function loadData(){try{return JSON.parse(store.get(pkey()))||blank()}catch(e){return blank()}}
+function blank(){const t={};EXAMS[EXAM].topics.forEach(x=>t[x]={seen:0,correct:0});return{topics:t,seen:0,correct:0,streak:0,best:0,lastDay:""}}
+function saveData(d){store.set(pkey(),JSON.stringify(d))}
+function record(topic,ok){
+  const d=loadData();
+  if(!d.topics[topic])d.topics[topic]={seen:0,correct:0};
+  d.topics[topic].seen++; if(ok)d.topics[topic].correct++;
+  d.seen++; if(ok)d.correct++;
+  const t=todayStr();
+  if(d.lastDay!==t){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);d.streak=(d.lastDay===y)?d.streak+1:1;d.lastDay=t;d.best=Math.max(d.best||0,d.streak)}
+  saveData(d);
+}
+function weakest(){const d=loadData();let w=null,wr=2;for(const k in d.topics){const t=d.topics[k];if(t.seen>=4){const r=t.correct/t.seen;if(r<wr){wr=r;w=k}}}return w}
+
+function parseMonoQ(t){
+  if(!t||!t.includes('\n\n'))return{intro:'',pre:t,tail:''};
+  if(t.startsWith('DIRECTIONS:')){const d1=t.indexOf('\n\n'),d2=t.lastIndexOf('\n\n');if(d1===d2)return{intro:'',pre:t,tail:''};return{intro:t.slice(0,d1),pre:t.slice(d1+2,d2),tail:t.slice(d2+2)};}
+  if(t.startsWith('Keep a RUNNING')){const d1=t.indexOf('\n\n'),d2=t.lastIndexOf('\n\n');if(d1===d2)return{intro:'',pre:t,tail:''};return{intro:t.slice(0,d1),pre:t.slice(d1+2,d2),tail:t.slice(d2+2)};}
+  if(t.startsWith('The next ')){const d=t.lastIndexOf('\n\n');return d<0?{intro:'',pre:t,tail:''}:{intro:'',pre:t.slice(0,d),tail:t.slice(d+2)};}
+  if(/^(How many|In the following list)/.test(t)){const d=t.indexOf('\n\n');return d<0?{intro:'',pre:t,tail:''}:{intro:t.slice(0,d),pre:t.slice(d+2),tail:''};}
+  if(t.startsWith('CODE TABLE')){const parts=t.split('\n\n');if(parts.length>=3)return{intro:parts[1],pre:parts[0]+'\n\n   '+parts.slice(2).join(''),tail:''};const d=t.indexOf('\n\n');return{intro:'',pre:t.slice(0,d),tail:t.slice(d+2)};}
+  const d=t.lastIndexOf('\n\n');return d<0?{intro:'',pre:t,tail:''}:{intro:'',pre:t.slice(0,d),tail:t.slice(d+2)};
+}
+function qHtml(q){
+  if(!q.mono)return `<div class="qtext">${q.q}</div>`;
+  const{intro,pre,tail}=parseMonoQ(q.q);
+  return (intro?`<div class="qtext" style="margin-bottom:10px">${intro}</div>`:'')
+    +`<div class="qtext-pre">${pre}</div>`
+    +(tail?`<div class="qtext" style="margin-top:10px;font-weight:500">${tail}</div>`:'');
+}
+/* ===================== VIEWS ===================== */
+const app=document.getElementById("app");
+let view="home";
+
+function setExam(e){EXAM=e;document.getElementById("examCT").classList.toggle("on",e==="ct");document.getElementById("examAC").classList.toggle("on",e==="ac");render();}
+function render(){ ({home:vHome,practice:vPractice,test:vTest,results:vResults,progress:vProgress})[view](); refreshWho(); }
+
+function refreshWho(){
+  const n=document.getElementById("whoName"),a=document.getElementById("whoAv");
+  if(PERSON){n.textContent=PERSON;a.textContent=PERSON[0].toUpperCase()}
+  else{n.textContent="Pick name";a.textContent="?"}
+}
+
+/* HOME */
+function vHome(){
+  const d=loadData();
+  const pct=d.seen?Math.round(d.correct/d.seen*100):0;
+  const w=weakest();
+  const greet=PERSON?`Hi ${PERSON.split(" ")[0]} 👋`:"Welcome 👋";
+  app.innerHTML=`
+   <section class="card pad hero">
+     <h2>${greet}</h2>
+     <p>You're prepping for the <b>${EXAMS[EXAM].name}</b> exam. Do a few questions whenever you've got a minute.</p>
+     <div class="grid2">
+       <div class="tile go" onclick="startPractice()">
+         <div class="ico">⚡</div>
+         <div><div class="t">Quick Practice</div><div class="s">One at a time, with the answer explained</div></div>
+       </div>
+       <div class="tile amber" onclick="setupTest()">
+         <div class="ico">📝</div>
+         <div><div class="t">Mini Test</div><div class="s">Short timed set, get a score</div></div>
+       </div>
+     </div>
+     <div class="summary">
+       <div class="stat"><b>${d.seen}</b><span>questions done</span></div>
+       <div class="stat"><b>${pct}%</b><span>correct</span></div>
+       <div class="stat"><b>${d.streak||0}🔥</b><span>day streak</span></div>
+     </div>
+     ${w?`<div class="calcnote" style="color:var(--ink-soft);background:var(--paper);border-color:var(--line)">🎯 Your weak spot right now: <b style="margin-left:4px">${w}</b>. Tap Quick Practice → ${w}.</div>`:""}
+   </section>
+
+   <section class="card pad">
+     <h3 style="font-size:17px">Practice by topic</h3>
+     <p class="small">Tap any area to drill just that one.</p>
+     <div class="chiprow">
+       ${EXAMS[EXAM].topics.map(t=>`<button class="chip" onclick="startPractice('${t}')">${t}</button>`).join("")}
+     </div>
+     <button class="btn ghost" style="margin-top:14px" onclick="view='progress';render()">📊 See my progress</button>
+   </section>
+
+   ${EXAM==="ac"?`<section class="card pad"><div class="calcnote">🧮 <div>For Account Clerk, you may use a <b>handheld</b> calculator on the math (not your phone). Practice entering each step cleanly.</div></div></section>`:
+     `<section class="card pad"><div class="calcnote" style="color:var(--ink-soft);background:var(--paper);border-color:var(--line)">🧮 <div>The official announcement says a <b>calculator is recommended</b> for this exam too — bring your handheld to <b>both</b> July 11 and July 25. No phone calculators.</div></div><div class="calcnote" style="margin-top:8px;color:var(--ink-soft);background:var(--paper);border-color:var(--line)">⌨️ <div>Clerk-Typist also has a separate <b>pass/fail typing test (35 wpm)</b> given on a computer at the test site.</div></div></section>`}
+  `;
+  if(!PERSON)openSheet();
+}
+
+/* PRACTICE (one at a time, instant feedback) */
+let pTopic=null,pStats={seen:0,correct:0},curQ=null,answered=false,pendingSetQ=null;
+function startPractice(topic){ if(!PERSON){openSheet();return} pTopic=topic||null;pStats={seen:0,correct:0};pendingSetQ=null;view="practice";nextPractice(); }
+function makeQOrSet(topic){
+  // Record Keeping: always a 2-question set (real exam is always sets)
+  if(topic==="Record Keeping") return gRecordSet();
+  // Mixed: 55% chance of record keeping set when RK is a topic
+  if(!topic&&EXAMS[EXAM].topics.includes("Record Keeping")&&Math.random()<0.55) return gRecordSet();
+  const pool=GEN[topic]||GEN["Spelling"]; return freshQ(()=>R.pick(pool)());
+}
+function nextPractice(){
+  if(pendingSetQ){curQ=pendingSetQ;pendingSetQ=null;answered=false;render();return;}
+  const result=pTopic?makeQOrSet(pTopic):makeQOrSet(R.pick(EXAMS[EXAM].topics));
+  if(Array.isArray(result)){curQ=result[0];pendingSetQ=result[1]||null;}
+  else{curQ=result;pendingSetQ=null;}
+  answered=false;render();
+}
+function vPractice(){
+  const q=curQ;
+  const setTag=q.setOf?`<span class="pill" style="background:var(--amber);color:#fff">Q${q.setIdx} of ${q.setOf} · same table</span>`:`<span class="pill">${pTopic||"Mixed"}</span>`;
+  app.innerHTML=`
+   <section class="card pad">
+     <div class="qmeta">${setTag}<span>✔ ${pStats.correct} / ${pStats.seen}</span></div>
+     ${qHtml(q)}
+     ${q.calc?`<div style="margin-top:14px;border-radius:16px;overflow:hidden;border:1.5px solid #c8bfee"><div style="background:#1a1035;padding:10px 14px 8px"><div style="font-size:10px;color:rgba(255,255,255,.5);font-weight:700;letter-spacing:.06em">CALCULATOR</div><div id="calcExpr" style="font-size:11px;color:rgba(255,255,255,.4);min-height:14px">&nbsp;</div><div id="calcVal" style="font-family:Georgia,serif;font-size:30px;font-weight:700;color:#fff;line-height:1.1">0</div></div><div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:#ddd"><button onclick="calcPress('C')" style="border:0;background:#fde8e8;color:#c0392b;font-size:17px;font-weight:700;padding:15px 0;cursor:pointer;touch-action:manipulation">C</button><button onclick="calcPress('back')" style="border:0;background:#fde8e8;color:#c0392b;font-size:17px;font-weight:700;padding:15px 0;cursor:pointer;touch-action:manipulation">⌫</button><button onclick="calcPress('%')" style="border:0;background:#f0eeff;color:#5b4fcf;font-size:17px;font-weight:700;padding:15px 0;cursor:pointer;touch-action:manipulation">%</button><button onclick="calcPress('÷')" style="border:0;background:#f0eeff;color:#5b4fcf;font-size:17px;font-weight:700;padding:15px 0;cursor:pointer;touch-action:manipulation">÷</button><button onclick="calcPress('7')" style="border:0;background:#fff;font-size:17px;font-weight:600;padding:15px 0;cursor:pointer;touch-action:manipulation">7</button><button onclick="calcPress('8')" style="border:0;background:#fff;font-size:17px;font-weight:600;padding:15px 0;cursor:pointer;touch-action:manipulation">8</button><button onclick="calcPress('9')" style="border:0;background:#fff;font-size:17px;font-weight:600;padding:15px 0;cursor:pointer;touch-action:manipulation">9</button><button onclick="calcPress('×')" style="border:0;background:#f0eeff;color:#5b4fcf;font-size:17px;font-weight:700;padding:15px 0;cursor:pointer;touch-action:manipulation">×</button><button onclick="calcPress('4')" style="border:0;background:#fff;font-size:17px;font-weight:600;padding:15px 0;cursor:pointer;touch-action:manipulation">4</button><button onclick="calcPress('5')" style="border:0;background:#fff;font-size:17px;font-weight:600;padding:15px 0;cursor:pointer;touch-action:manipulation">5</button><button onclick="calcPress('6')" style="border:0;background:#fff;font-size:17px;font-weight:600;padding:15px 0;cursor:pointer;touch-action:manipulation">6</button><button onclick="calcPress('−')" style="border:0;background:#f0eeff;color:#5b4fcf;font-size:17px;font-weight:700;padding:15px 0;cursor:pointer;touch-action:manipulation">−</button><button onclick="calcPress('1')" style="border:0;background:#fff;font-size:17px;font-weight:600;padding:15px 0;cursor:pointer;touch-action:manipulation">1</button><button onclick="calcPress('2')" style="border:0;background:#fff;font-size:17px;font-weight:600;padding:15px 0;cursor:pointer;touch-action:manipulation">2</button><button onclick="calcPress('3')" style="border:0;background:#fff;font-size:17px;font-weight:600;padding:15px 0;cursor:pointer;touch-action:manipulation">3</button><button onclick="calcPress('+')" style="border:0;background:#f0eeff;color:#5b4fcf;font-size:17px;font-weight:700;padding:15px 0;cursor:pointer;touch-action:manipulation">+</button><button onclick="calcPress('0')" style="border:0;background:#fff;font-size:17px;font-weight:600;padding:15px 0;grid-column:span 2;cursor:pointer;touch-action:manipulation">0</button><button onclick="calcPress('.')" style="border:0;background:#fff;font-size:17px;font-weight:600;padding:15px 0;cursor:pointer;touch-action:manipulation">.</button><button onclick="calcPress('=')" style="border:0;background:#5b4fcf;color:#fff;font-size:17px;font-weight:700;padding:15px 0;cursor:pointer;touch-action:manipulation">=</button></div></div>`:""}
+     <div class="opts" id="opts">
+       ${q.choices.map((c,i)=>`<button class="opt" onclick="answer(${i})"><span class="k">${"ABCD"[i]}</span><span>${c}</span></button>`).join("")}
+     </div>
+     <div class="explain" id="exp"></div>
+     <div id="after"></div>
+   </section>
+   <button class="btn ghost" style="margin-top:14px" onclick="endPractice()">Done for now</button>
+  `;
+  setTimeout(()=>document.querySelectorAll('.qtext-pre').forEach(e=>{e.scrollLeft=0;}),0);
+}
+function answer(i){
+  if(answered)return; answered=true;
+  const ok=i===curQ.answer;
+  pStats.seen++; if(ok)pStats.correct++; record(curQ.topic,ok);
+  const opts=[...document.querySelectorAll("#opts .opt")];
+  opts.forEach((o,idx)=>{o.disabled=true;
+    if(idx===curQ.answer)o.classList.add("correct");
+    else if(idx===i)o.classList.add("wrong");
+    else o.classList.add("dim");});
+  const e=document.getElementById("exp");
+  e.className="explain show "+(ok?"ok":"no");
+  e.innerHTML=(ok?"✅ <b>Correct!</b> ":"❌ <b>Not quite.</b> ")+curQ.explain;
+  const nextLabel=pendingSetQ?`Next question (same table) →`:`Next question →`;
+  document.getElementById("after").innerHTML=`<button class="btn primary" style="margin-top:14px" onclick="nextPractice()">${nextLabel}</button>`;
+}
+function endPractice(){view="home";render()}
+
+/* MINI TEST */
+let test=null;
+function setupTest(){
+  if(!PERSON){openSheet();return}
+  view="test";test={stage:"setup"};render();
+}
+function beginTest(n,timed){
+  test={stage:"run",n,i:0,answers:[],qs:Array.from({length:n},()=>makeMixed()),timed,sel:null,
+    t0:Date.now(),limit:timed?n*45:0};
+  render();
+  if(timed)tick();
+}
+let timer=null;
+function tick(){
+  clearInterval(timer);
+  timer=setInterval(()=>{
+    if(!test||test.stage!=="run"){clearInterval(timer);return}
+    const left=test.limit-Math.floor((Date.now()-test.t0)/1000);
+    const el=document.getElementById("clock");
+    if(el)el.textContent="⏱ "+Math.max(0,Math.floor(left/60))+":"+String(Math.max(0,left%60)).padStart(2,"0");
+    if(left<=0){clearInterval(timer);finishTest()}
+  },500);
+}
+function vTest(){
+  if(test.stage==="setup"){
+    app.innerHTML=`
+     <section class="card pad">
+       <h2 style="font-size:22px">Mini Test</h2>
+       <p class="small">Pick how many questions. You'll see your score and weak areas at the end.</p>
+       <div class="chiprow">
+         ${[5,10,15,25].map(n=>`<button class="chip" onclick="beginTest(${n},false)">${n} questions</button>`).join("")}
+       </div>
+       <h3 style="font-size:15px;margin-top:18px">Or timed (45 sec each):</h3>
+       <div class="chiprow">
+         ${[10,25].map(n=>`<button class="chip" onclick="beginTest(${n},true)">⏱ ${n} timed</button>`).join("")}
+       </div>
+       <button class="btn ghost" style="margin-top:18px" onclick="view='home';render()">← Back</button>
+     </section>`;
+    return;
+  }
+  const q=test.qs[test.i];
+  app.innerHTML=`
+   <section class="card pad">
+     <div class="qmeta"><span class="pill">${q.topic}</span><span>${test.timed?`<span id="clock">⏱</span> · `:""}${test.i+1} / ${test.n}</span></div>
+     ${qHtml(q)}
+     ${q.calc&&EXAM==="ac"?`<div class="calcnote">🧮 Calculator allowed.</div>`:""}
+     <div class="opts" id="opts">
+       ${q.choices.map((c,i)=>`<button class="opt" onclick="pickTest(${i})"><span class="k">${"ABCD"[i]}</span><span>${c}</span></button>`).join("")}
+     </div>
+     <button class="btn primary ${test.sel==null?'':''}" style="margin-top:16px;${test.sel==null?'opacity:.5':''}" onclick="nextTest()">${test.i+1===test.n?"Finish":"Next →"}</button>
+   </section>`;
+  if(test.timed)tick();
+}
+function pickTest(i){
+  test.sel=i;
+  [...document.querySelectorAll("#opts .opt")].forEach((o,idx)=>{o.classList.toggle("correct",false);o.classList.remove("wrong");o.style.borderColor=idx===i?"var(--ink)":"";o.style.background=idx===i?"var(--paper-2)":"";});
+  document.querySelector(".btn.primary").style.opacity="1";
+}
+function nextTest(){
+  if(test.sel==null)return;
+  const q=test.qs[test.i];
+  test.answers.push({topic:q.topic,ok:test.sel===q.answer});
+  record(q.topic,test.sel===q.answer);
+  test.sel=null;
+  if(test.i+1>=test.n){finishTest();return}
+  test.i++; render();
+}
+function finishTest(){clearInterval(timer);test.stage="done";view="results";render()}
+function vResults(){
+  const a=test.answers, n=a.length, c=a.filter(x=>x.ok).length;
+  const pct=n?Math.round(c/n*100):0;
+  const byT={};a.forEach(x=>{(byT[x.topic]=byT[x.topic]||{s:0,c:0});byT[x.topic].s++;if(x.ok)byT[x.topic].c++});
+  const msg=pct>=90?"Outstanding — that's a 95+ pace!":pct>=80?"Strong work. Keep tightening the weak spots.":pct>=65?"Good progress — a few areas to firm up.":"Early days. A little every day adds up fast.";
+  app.innerHTML=`
+   <section class="card pad center">
+     <p class="small">Mini Test · ${EXAMS[EXAM].name}</p>
+     <div class="score" style="color:${pct>=80?'var(--go)':pct>=65?'var(--amber)':'var(--bad)'}">${pct}%</div>
+     <p style="margin:.4em 0 0"><b>${c} of ${n}</b> correct</p>
+     <p class="muted" style="font-size:14px">${msg}</p>
+   </section>
+   <section class="card pad">
+     <h3 style="font-size:16px">By topic</h3>
+     ${Object.keys(byT).map(t=>{const o=byT[t],p=Math.round(o.c/o.s*100);const cl=p<60?'low':p<80?'mid':'';return`
+       <div class="topicline">${t}<span>${o.c}/${o.s}</span></div>
+       <div class="bar"><i class="${cl}" style="width:${p}%"></i></div>`}).join("")}
+   </section>
+   <div class="row" style="margin-top:14px">
+     <button class="btn primary" onclick="setupTest()">Another test</button>
+     <button class="btn ghost" onclick="view='home';render()">Home</button>
+   </div>`;
+}
+
+/* PROGRESS */
+function vProgress(){
+  const d=loadData();
+  const rows=EXAMS[EXAM].topics.map(t=>{const o=d.topics[t]||{seen:0,correct:0};const p=o.seen?Math.round(o.correct/o.seen*100):0;const cl=p<60?'low':p<80?'mid':'';return`
+    <div class="topicline">${t}<span>${o.seen?p+"% · "+o.correct+"/"+o.seen:"not started"}</span></div>
+    <div class="bar"><i class="${cl}" style="width:${o.seen?p:0}%"></i></div>`}).join("");
+  app.innerHTML=`
+   <section class="card pad">
+     <h2 style="font-size:22px">${PERSON||"Your"} progress</h2>
+     <p class="small">${EXAMS[EXAM].name}</p>
+     <div class="summary">
+       <div class="stat"><b>${d.seen}</b><span>answered</span></div>
+       <div class="stat"><b>${d.seen?Math.round(d.correct/d.seen*100):0}%</b><span>overall</span></div>
+       <div class="stat"><b>${d.best||0}🔥</b><span>best streak</span></div>
+     </div>
+   </section>
+   <section class="card pad"><h3 style="font-size:16px">Accuracy by topic</h3>${rows}</section>
+   <div class="row" style="margin-top:14px">
+     <button class="btn primary" onclick="view='home';render()">← Back</button>
+     <button class="btn ghost" onclick="resetMe()">Reset my data</button>
+   </div>`;
+}
+function resetMe(){ if(confirm("Erase "+(PERSON||"this person")+"'s saved progress for the "+EXAMS[EXAM].name+" exam?")){saveData(blank());render()} }
+
+/* NAME SHEET */
+function openSheet(){
+  const opts=document.getElementById("nameOpts");
+  const names=["Samantha","Kayleigh"];
+  opts.innerHTML=names.map(n=>`<div class="nameopt" onclick="setPerson('${n}')"><span class="av">${n[0]}</span>${n}</div>`).join("");
+  document.getElementById("sheetBg").classList.add("show");
+}
+function closeSheet(){document.getElementById("sheetBg").classList.remove("show")}
+function setPerson(n){PERSON=n;store.set("cs_person",n);closeSheet();render()}
+function saveCustom(){const v=document.getElementById("customName").value.trim();if(v){setPerson(v)}}
+document.getElementById("whoBtn").onclick=openSheet;
+document.getElementById("sheetBg").onclick=e=>{if(e.target.id==="sheetBg")closeSheet()};
+
+/* ===================== CALCULATOR ===================== */
+let calcExpr="", calcLast="0";
+function calcOpen(){const p=document.getElementById("calcPanel");if(p)p.style.display="block";const b=document.getElementById("calcFab");if(b)b.textContent="✕";}
+function calcClose(){const p=document.getElementById("calcPanel");if(p)p.style.display="none";const b=document.getElementById("calcFab");if(b)b.textContent="🧮 Calc";}
+function calcToggle(){const p=document.getElementById("calcPanel");if(!p)return;const open=p.style.display!=="block";p.style.display=open?"block":"none";const b=document.getElementById("calcFab");if(b)b.textContent=open?"✕ Close":"🧮 Calc";calcShow();}
+function calcClean(e){
+  let s=String(e).replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/%/g,"/100");
+  s=s.replace(/[^0-9+\-*/.() ]/g,"");
+  s=s.replace(/([+\-*/])[+\-*/.]+/g,"$1");   // collapse repeated operators
+  s=s.replace(/[+\-*/.\s]+$/,"");            // drop any trailing operator/dot
+  return s;
+}
+function calcCompute(e){
+  const s=calcClean(e);
+  if(!s)return null;
+  try{const r=Function('"use strict";return ('+s+')')();
+    if(typeof r==="number"&&isFinite(r))return Math.round(r*1e6)/1e6;}catch(_){}
+  return null;
+}
+function calcShow(){
+  const ex=document.getElementById("calcExpr"),vl=document.getElementById("calcVal");
+  const v=calcCompute(calcExpr);
+  if(v!==null)calcLast=String(v); else if(!calcExpr)calcLast="0";
+  if(ex)ex.textContent=calcExpr||"\u00a0";
+  if(vl)vl.textContent=calcLast;
+}
+function calcPress(k){
+  if(k==="C"){calcExpr="";calcLast="0";}
+  else if(k==="back")calcExpr=calcExpr.slice(0,-1);
+  else if(k==="="){const v=calcCompute(calcExpr);if(v!==null)calcExpr=String(v);}
+  else if(k==="%"){
+    // Like a real handheld: replace trailing number with number/100
+    // e.g. "200×28" + % → "200×0.28" so you can press = to get 56
+    const m=calcExpr.match(/^(.*?)([0-9.]+)$/);
+    if(m){const pct=Math.round(Number(m[2])/100*1e8)/1e8;calcExpr=m[1]+String(pct);}
+    else if(calcExpr){const v=calcCompute(calcExpr);if(v!==null)calcExpr=String(Math.round(v/100*1e8)/1e8);}
+  }
+  else calcExpr+=k;
+  calcShow();
+}
+// calculator opens automatically on math questions (see nextPractice)
+
+
+
+/* ===================== NASSAU REALISM UPGRADE ===================== */
+const MODE_META={
+  quick:{title:"Quick Study",emoji:"⚡",desc:"Random questions with instant explanations."},
+  adaptive:{title:"Weak Area Mode",emoji:"🎯",desc:"The app chooses topics based on what your results show."},
+  diagnostic:{title:"Diagnostic Test",emoji:"🧭",desc:"Measures strengths first — no assumptions about weak areas."},
+  bootcamp:{title:"Boot Camp",emoji:"🔥",desc:"Harder practice. No explanations until the end."},
+  simulation:{title:"Nassau Simulation",emoji:"📝",desc:"Plain test-booklet style, timer, flag/review, final score only."}
+};
+let modeSession=null;
+function readinessScore(){const d=loadData(); if(!d.seen)return 0; const raw=Math.round(d.correct/d.seen*100); const confidence=Math.min(10,Math.floor(d.seen/20)*2); return Math.min(99,Math.max(0,raw-5+confidence));}
+function topicRate(t){const d=loadData(),o=d.topics[t]||{seen:0,correct:0}; return o.seen?o.correct/o.seen:null;}
+function chooseAdaptiveTopic(){
+  const topics=EXAMS[EXAM].topics, d=loadData();
+  const eligible=topics.map(t=>({t,o:d.topics[t]||{seen:0,correct:0}}));
+  const notEnough=eligible.filter(x=>x.o.seen<8);
+  if(notEnough.length) return R.pick(notEnough).t;
+  eligible.sort((a,b)=>(a.o.correct/a.o.seen)-(b.o.correct/b.o.seen));
+  return Math.random()<0.75?eligible[0].t:R.pick(topics);
+}
+function makeAdaptiveQ(){return makeQOrSet(chooseAdaptiveTopic());}
+function oneQuestion(x){return Array.isArray(x)?x[0]:x;}
+function makeSessionQuestion(kind){
+  if(kind==='adaptive')return oneQuestion(makeAdaptiveQ());
+  if(kind==='bootcamp'){
+    const topic=chooseAdaptiveTopic();
+    return oneQuestion(makeQOrSet(topic));
+  }
+  return oneQuestion(makeMixed());
+}
+function sessionLength(kind){
+  if(kind==='diagnostic') return EXAM==='ac'?35:30;
+  if(kind==='simulation') return 50;
+  if(kind==='bootcamp') return 25;
+  return 10;
+}
+function sessionMinutes(kind,n){
+  if(kind==='simulation') return EXAM==='ac'?90:60;
+  if(kind==='diagnostic') return EXAM==='ac'?50:40;
+  if(kind==='bootcamp') return 35;
+  return Math.ceil(n*.75);
+}
+function startMode(kind){
+  if(!PERSON){openSheet();return}
+  if(kind==='quick'){startPractice();return}
+  if(kind==='adaptive'){pTopic=null;pStats={seen:0,correct:0};pendingSetQ=null;view='practice';const ar=makeAdaptiveQ();if(Array.isArray(ar)){curQ=ar[0];pendingSetQ=ar[1]||null}else{curQ=ar;pendingSetQ=null}answered=false;render();return}
+  const n=sessionLength(kind), mins=sessionMinutes(kind,n);
+  modeSession={kind,n,mins,i:0,answers:Array(n).fill(null),flags:Array(n).fill(false),qs:Array.from({length:n},()=>makeSessionQuestion(kind)),submitted:false,start:Date.now(),limit:mins*60};
+  view='modeExam';render();startModeTimer();
+}
+function startModeTimer(){clearInterval(timer); if(!modeSession||modeSession.kind==='bootcamp')return; timer=setInterval(()=>{if(!modeSession||view!=='modeExam'){clearInterval(timer);return} const left=modeSession.limit-Math.floor((Date.now()-modeSession.start)/1000); const el=document.getElementById('modeClock'); if(el)el.textContent='⏱ '+Math.max(0,Math.floor(left/60))+':'+String(Math.max(0,left%60)).padStart(2,'0'); if(left<=0){submitModeExam();}},500)}
+function chooseModeAnswer(idx){modeSession.answers[modeSession.i]=idx;render()}
+function jumpMode(i){modeSession.i=i;render()}
+function moveMode(delta){const ni=modeSession.i+delta;if(ni>=0&&ni<modeSession.n){modeSession.i=ni;render()}else if(ni>=modeSession.n){view='modeReview';render()}}
+function flagMode(){modeSession.flags[modeSession.i]=!modeSession.flags[modeSession.i];render()}
+function submitModeExam(){
+  if(!modeSession||modeSession.submitted)return;
+  modeSession.submitted=true;clearInterval(timer);
+  modeSession.results=modeSession.qs.map((q,i)=>({topic:q.topic,ok:modeSession.answers[i]===q.answer,choice:modeSession.answers[i],answer:q.answer,explain:q.explain}));
+  modeSession.results.forEach(r=>record(r.topic,r.ok));
+  view='modeResults';render();
+}
+function vModeExam(){
+  const s=modeSession,q=s.qs[s.i], chosen=s.answers[s.i], isSim=s.kind==='simulation';
+  const wrapClass=isSim?'card pad exam-booklet':'card pad';
+  app.innerHTML=`
+  <section class="${wrapClass}">
+    <div class="qmeta"><span class="pill">${MODE_META[s.kind].title} · ${EXAMS[EXAM].name}</span><span>${s.kind!=='bootcamp'?'<span id="modeClock">⏱</span> · ':''}Question ${s.i+1} of ${s.n}</span></div>
+    ${isSim?'<h3 style="font-size:16px;margin-bottom:10px">Directions: Choose the best answer. Mark only one answer for each question.</h3>':''}
+    ${qHtml(q)}
+    ${q.calc?`<div class="calcnote">🧮 Calculator available. Use the floating <b>Calc</b> button.</div>`:''}
+    <div class="opts">${q.choices.map((c,i)=>`<button class="opt ${chosen===i?'chosen':''}" onclick="chooseModeAnswer(${i})"><span class="k">${'ABCD'[i]}</span><span>${c}</span></button>`).join('')}</div>
+    <div class="row" style="margin-top:16px">
+      <button class="btn ghost" onclick="moveMode(-1)" ${s.i===0?'disabled':''}>← Back</button>
+      <button class="btn ghost" onclick="flagMode()">${s.flags[s.i]?'🚩 Flagged':'⚑ Flag'}</button>
+    </div>
+    <button class="btn primary" style="margin-top:10px" onclick="moveMode(1)">${s.i+1===s.n?'Review answers':'Next →'}</button>
+  </section>`;
+  startModeTimer();
+}
+function vModeReview(){
+  const s=modeSession; const unanswered=s.answers.filter(x=>x==null).length;
+  app.innerHTML=`<section class="card pad ${s.kind==='simulation'?'exam-booklet':''}">
+    <h2 style="font-size:22px">Review before submitting</h2>
+    <p class="small">${unanswered?unanswered+' unanswered question(s).':'All questions answered.'} Flagged questions are marked red.</p>
+    <div class="reviewgrid">${s.qs.map((q,i)=>`<button class="reviewbtn ${s.answers[i]!=null?'done':''} ${s.flags[i]?'flag':''}" onclick="jumpMode(${i});view='modeExam';render()">${i+1}</button>`).join('')}</div>
+    <button class="btn primary" style="margin-top:16px" onclick="submitModeExam()">Submit test</button>
+    <button class="btn ghost" style="margin-top:10px" onclick="view='modeExam';render()">← Return to test</button>
+  </section>`;
+}
+function vModeResults(){
+  const s=modeSession, res=s.results, n=res.length, c=res.filter(x=>x.ok).length, pct=Math.round(c/n*100);
+  const byT={};res.forEach(x=>{byT[x.topic]=byT[x.topic]||{s:0,c:0};byT[x.topic].s++;if(x.ok)byT[x.topic].c++});
+  const weakestRows=Object.keys(byT).map(t=>({t,p:Math.round(byT[t].c/byT[t].s*100),c:byT[t].c,s:byT[t].s})).sort((a,b)=>a.p-b.p);
+  app.innerHTML=`
+  <section class="card pad center">
+    <p class="small">${MODE_META[s.kind].title} · ${EXAMS[EXAM].name}</p>
+    <div class="score" style="color:${pct>=90?'var(--go)':pct>=75?'var(--amber)':'var(--bad)'}">${pct}%</div>
+    <p><b>${c} of ${n}</b> correct</p>
+    <p class="muted" style="font-size:14px">${pct>=90?'Excellent. Keep practicing harder questions so the real test feels easier.':pct>=75?'Good base. Drill the lowest topics next.':'This is exactly why diagnostic mode helps — now the app knows what to drill.'}</p>
+  </section>
+  <section class="card pad"><h3 style="font-size:16px">Score by topic</h3>${weakestRows.map(o=>`<div class="topicline">${o.t}<span>${o.p}% · ${o.c}/${o.s}</span></div><div class="bar"><i class="${o.p<60?'low':o.p<80?'mid':''}" style="width:${o.p}%"></i></div>`).join('')}</section>
+  ${s.kind!=='simulation'?`<section class="card pad"><h3 style="font-size:16px">Review missed questions</h3>${res.map((r,i)=>r.ok?'':`<div style="border-top:1px solid var(--line);padding-top:10px;margin-top:10px"><b>Question ${i+1} · ${r.topic}</b><p class="small">Correct answer: ${'ABCD'[r.answer]}</p><div class="small">${r.explain}</div></div>`).join('')||'<p class="small">No missed questions 🎉</p>'}</section>`:''}
+  <div class="row" style="margin-top:14px"><button class="btn primary" onclick="startMode('${s.kind}')">Try again</button><button class="btn ghost" onclick="view='home';render()">Home</button></div>`;
+}
+
+/* Override home with the upgraded mode menu */
+function vHome(){
+  const d=loadData(), pct=d.seen?Math.round(d.correct/d.seen*100):0, ready=readinessScore(), w=weakest();
+  const greet=PERSON?`Hi ${PERSON.split(' ')[0]} 👋`:'Welcome 👋';
+  app.innerHTML=`
+   <section class="card pad hero"><h2>${greet}</h2><p>Prep for <b>${EXAMS[EXAM].name}</b> with random questions, adaptive tracking, and test-day simulation.</p>
+     <div class="readiness"><div class="readybox"><b>${pct}%</b><span>current accuracy</span></div><div class="readybox"><b>${ready}%</b><span>readiness estimate</span></div></div>
+     ${w?`<div class="calcnote" style="color:var(--ink-soft);background:var(--paper);border-color:var(--line)">🎯 Current lowest measured topic: <b style="margin-left:4px">${w}</b>. This is based only on your saved answers.</div>`:`<div class="calcnote" style="color:var(--ink-soft);background:var(--paper);border-color:var(--line)">🧭 Start with Diagnostic Test so the app learns what you actually need help with.</div>`}
+   </section>
+   <section class="card pad"><h3 style="font-size:17px">Choose your mode</h3><div class="modegrid">
+     <button class="modecard" onclick="startMode('quick')"><b>⚡ Quick Study</b><span>Random questions with instant explanations.</span></button>
+     <button class="modecard" onclick="startMode('diagnostic')"><b>🧭 Diagnostic Test</b><span>Let the app measure strengths and weak areas first.</span></button>
+     <button class="modecard" onclick="startMode('adaptive')"><b>🎯 Weak Area Mode</b><span>Random questions chosen from your lowest measured topics.</span></button>
+     <button class="modecard boot" onclick="startMode('bootcamp')"><b>🔥 Boot Camp</b><span>Harder than test day. No explanations until the end.</span></button>
+     <button class="modecard sim" onclick="startMode('simulation')"><b>📝 Nassau Simulation</b><span>50 questions, official/plain style, timer, flags, final score.</span></button>
+   </div></section>
+   <section class="card pad"><h3 style="font-size:17px">Practice by topic</h3><div class="chiprow">${EXAMS[EXAM].topics.map(t=>`<button class="chip" onclick="startPractice('${t}')">${t}</button>`).join('')}</div><button class="btn ghost" style="margin-top:14px" onclick="view='progress';render()">📊 See progress dashboard</button></section>
+   <section class="card pad"><button class="btn amber" onclick="calcToggle()">🧮 Open calculator</button><p class="small" style="margin-bottom:0">Use this for Account Clerk math practice. On test day, bring a handheld calculator, not your phone.</p></section>`;
+  if(!PERSON)openSheet();
+}
+function render(){({home:vHome,practice:vPractice,test:vTest,results:vResults,progress:vProgress,modeExam:vModeExam,modeReview:vModeReview,modeResults:vModeResults})[view]();refreshWho();}
+
+/* INIT */
+render();
+</script>
+</body>
+</html>
